@@ -1,0 +1,3631 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="ivory">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e293b">
+    <title>OdakAlan — DEHB Oda Ekranı & Ajanda</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%231e293b'/%3E%3Ccircle cx='64' cy='64' r='44' fill='none' stroke='%23d97706' stroke-width='8' opacity='0.35'/%3E%3Ccircle cx='64' cy='64' r='28' fill='none' stroke='%23f59e0b' stroke-width='9' opacity='0.75'/%3E%3Ccircle cx='64' cy='64' r='12' fill='%23fbbf24'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           1. TEMEL TASARIM DEĞİŞKENLERİ & 8 HAZIR TEMA
+           ========================================================= */
+        :root,
+        :root[data-theme="ivory"] {
+            --paper: #f6f4ef;
+            --surface: #ffffff;
+            --surface-soft: #f2efe9;
+            --navy: #1e293b;
+            --gold: #d97706;
+            --bg-ink: #1e293b;
+            --bg-muted: #4b5563;
+            --bg-line: rgba(30, 41, 59, 0.14);
+            --card-ink: #1e293b;
+            --card-muted: #4b5563;
+            --line: rgba(30, 41, 59, 0.12);
+            --navy-contrast: #ffffff;
+            --gold-contrast: #ffffff;
+            --accent-ink: #1e293b;
+            --gold-ink: #b45309;
+            --dus: #2563eb;
+            --spor: #15803d;
+            --warn: #b45309;
+            --danger: #dc2626;
+            --radius: 18px;
+            --shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+            --font-clock: 'Inter', system-ui, sans-serif;
+            --scale: 1;
+        }
+        :root[data-theme="standby"] {
+            --paper: #090d14;
+            --surface: #121926;
+            --surface-soft: #1a2436;
+            --navy: #1e293b;
+            --gold: #f59e0b;
+            --bg-ink: #f8fafc;
+            --bg-muted: #94a3b8;
+            --bg-line: rgba(248, 250, 252, 0.14);
+            --card-ink: #f8fafc;
+            --card-muted: #94a3b8;
+            --line: rgba(248, 250, 252, 0.12);
+            --navy-contrast: #f8fafc;
+            --gold-contrast: #0f172a;
+            --accent-ink: #93c5fd;
+            --gold-ink: #fbbf24;
+            --dus: #60a5fa;
+            --spor: #4ade80;
+            --warn: #fbbf24;
+            --danger: #f87171;
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+        :root[data-theme="sage"] {
+            --paper: #edf2ee;
+            --surface: #fbfdfb;
+            --surface-soft: #e3ece5;
+            --navy: #244034;
+            --gold: #c27824;
+            --bg-ink: #1c3128;
+            --bg-muted: #455c50;
+            --bg-line: rgba(28, 49, 40, 0.14);
+            --card-ink: #1c3128;
+            --card-muted: #455c50;
+            --line: rgba(28, 49, 40, 0.12);
+            --navy-contrast: #ffffff;
+            --gold-contrast: #ffffff;
+            --accent-ink: #244034;
+            --gold-ink: #9a5710;
+            --dus: #1d4ed8;
+            --spor: #15803d;
+        }
+        :root[data-theme="nordic"] {
+            --paper: #eef3f8;
+            --surface: #ffffff;
+            --surface-soft: #e4ecf4;
+            --navy: #1d3557;
+            --gold: #d96b4f;
+            --bg-ink: #1d3557;
+            --bg-muted: #475d78;
+            --bg-line: rgba(29, 53, 87, 0.14);
+            --card-ink: #1d3557;
+            --card-muted: #475d78;
+            --line: rgba(29, 53, 87, 0.12);
+            --navy-contrast: #ffffff;
+            --gold-contrast: #ffffff;
+            --accent-ink: #1d3557;
+            --gold-ink: #b84b30;
+        }
+        :root[data-theme="midnight"] {
+            --paper: #11152c;
+            --surface: #1a2040;
+            --surface-soft: #232b52;
+            --navy: #2b3566;
+            --gold: #fbbf24;
+            --bg-ink: #f1f5f9;
+            --bg-muted: #a5b4fc;
+            --bg-line: rgba(224, 231, 255, 0.14);
+            --card-ink: #f1f5f9;
+            --card-muted: #a5b4fc;
+            --line: rgba(224, 231, 255, 0.14);
+            --navy-contrast: #ffffff;
+            --gold-contrast: #0f172a;
+            --accent-ink: #c7d2fe;
+            --gold-ink: #fcd34d;
+            --dus: #93c5fd;
+            --spor: #6ee7b7;
+        }
+        :root[data-theme="sepia"] {
+            --paper: #f3eadb;
+            --surface: #fcf8f0;
+            --surface-soft: #ebe0cc;
+            --navy: #4a3728;
+            --gold: #b45309;
+            --bg-ink: #3b2a1e;
+            --bg-muted: #654f3e;
+            --bg-line: rgba(59, 42, 30, 0.15);
+            --card-ink: #3b2a1e;
+            --card-muted: #654f3e;
+            --line: rgba(59, 42, 30, 0.14);
+            --navy-contrast: #fffbeb;
+            --gold-contrast: #ffffff;
+            --accent-ink: #4a3728;
+            --gold-ink: #9a3412;
+        }
+        :root[data-theme="forest"] {
+            --paper: #0d1915;
+            --surface: #142620;
+            --surface-soft: #1c352d;
+            --navy: #1f4035;
+            --gold: #eab308;
+            --bg-ink: #ecfdf5;
+            --bg-muted: #86efac;
+            --bg-line: rgba(209, 250, 229, 0.14);
+            --card-ink: #ecfdf5;
+            --card-muted: #a7f3d0;
+            --line: rgba(209, 250, 229, 0.14);
+            --navy-contrast: #ecfdf5;
+            --gold-contrast: #0f172a;
+            --accent-ink: #6ee7b7;
+            --gold-ink: #fde047;
+            --dus: #7dd3fc;
+            --spor: #4ade80;
+        }
+        :root[data-theme="contrast"] {
+            --paper: #000000;
+            --surface: #111111;
+            --surface-soft: #1f1f1f;
+            --navy: #222222;
+            --gold: #facc15;
+            --bg-ink: #ffffff;
+            --bg-muted: #d4d4d4;
+            --bg-line: rgba(255, 255, 255, 0.28);
+            --card-ink: #ffffff;
+            --card-muted: #d4d4d4;
+            --line: rgba(255, 255, 255, 0.26);
+            --navy-contrast: #ffffff;
+            --gold-contrast: #000000;
+            --accent-ink: #fde047;
+            --gold-ink: #fde047;
+            --dus: #60a5fa;
+            --spor: #4ade80;
+        }
+
+        * { box-sizing: border-box; }
+        html { font-size: calc(15px * var(--scale)); }
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--paper);
+            color: var(--bg-ink);
+            min-height: 100vh;
+            transition: background 0.22s ease, color 0.22s ease;
+            overflow-x: hidden;
+        }
+        body.reduced-motion * {
+            animation-duration: 0.001ms !important;
+            transition-duration: 0.001ms !important;
+        }
+
+        /* =========================================================
+           2. ÜST BAR & GEZİNTİ
+           ========================================================= */
+        .app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+        .topbar {
+            background: var(--navy);
+            color: var(--navy-contrast);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.16);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+        .brand svg { width: 28px; height: 28px; flex-shrink: 0; }
+        .brand-sub { font-size: 0.68rem; font-weight: 600; opacity: 0.78; display: block; line-height: 1.1; }
+
+        .nav-tabs {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 4px;
+            border-radius: 999px;
+        }
+        .nav-tab {
+            border: none;
+            background: transparent;
+            color: var(--navy-contrast);
+            opacity: 0.84;
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+        .nav-tab:hover { opacity: 1; background: rgba(255, 255, 255, 0.14); }
+        .nav-tab.active {
+            background: var(--surface);
+            color: var(--card-ink);
+            opacity: 1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .top-btn {
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--navy-contrast);
+            padding: 6px 11px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        .top-btn:hover { background: rgba(255, 255, 255, 0.2); }
+        .top-btn.gold, .top-btn.active-flag {
+            background: var(--gold);
+            color: var(--gold-contrast);
+            border-color: transparent;
+        }
+
+        /* =========================================================
+           3. KART, BUTON, FORM VE ROZET SİSTEMİ
+           ========================================================= */
+        .main-area {
+            flex: 1;
+            width: 100%;
+            max-width: 1480px;
+            margin: 0 auto;
+            padding: 14px 16px 28px;
+        }
+        .view-pane { display: none; }
+        .view-pane.active { display: block; }
+
+        .section-heading {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--bg-muted);
+            margin: 4px 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .card {
+            background: var(--surface);
+            color: var(--card-ink);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 15px 17px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            min-width: 0;
+        }
+        body[data-surface="glass"] .card {
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        body[data-surface="flat"] .card {
+            box-shadow: none;
+            border-width: 1.5px;
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .card-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: var(--card-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .muted { color: var(--card-muted); font-size: 0.82rem; }
+        .bg-muted-text { color: var(--bg-muted); font-size: 0.8rem; }
+        .row-wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+        .spacer { flex: 1; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: var(--surface-soft);
+            color: var(--card-ink);
+            border: 1px solid var(--line);
+            white-space: nowrap;
+        }
+        .badge.accent { background: var(--navy); color: var(--navy-contrast); border-color: transparent; }
+        .badge.gold { background: rgba(217, 119, 6, 0.14); color: var(--gold-ink); border-color: rgba(217, 119, 6, 0.3); }
+        .badge.dus { background: rgba(37, 99, 235, 0.12); color: var(--dus); border-color: rgba(37, 99, 235, 0.28); }
+        .badge.spor { background: rgba(21, 128, 61, 0.12); color: var(--spor); border-color: rgba(21, 128, 61, 0.28); }
+        .badge.warn { background: rgba(180, 83, 9, 0.14); color: var(--warn); border-color: rgba(180, 83, 9, 0.3); }
+
+        .btn, .mini-pill {
+            border: 1px solid var(--line);
+            background: var(--surface-soft);
+            color: var(--card-ink);
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+        .mini-pill { padding: 4px 10px; font-size: 0.74rem; border-radius: 999px; }
+        .btn:hover, .mini-pill:hover { filter: brightness(0.95); }
+        .btn.primary, .mini-pill.active-soft {
+            background: var(--navy);
+            color: var(--navy-contrast);
+            border-color: transparent;
+        }
+        .btn.gold { background: var(--gold); color: var(--gold-contrast); border-color: transparent; }
+        .btn.danger { color: var(--danger); border-color: rgba(220, 38, 38, 0.28); }
+
+        .input, .select, .textarea {
+            width: 100%;
+            background: var(--surface-soft);
+            color: var(--card-ink);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 8px 11px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            outline: none;
+        }
+        .input:focus, .select:focus, .textarea:focus { border-color: var(--gold); }
+        .select option { background: var(--surface); color: var(--card-ink); }
+        .field-label { display: block; font-size: 0.74rem; font-weight: 600; color: var(--card-muted); margin-bottom: 4px; }
+
+        /* =========================================================
+           4. ODA EKRANI (HOMEVIEW — MASAÜSTÜ TEK EKRAN 100VH)
+           ========================================================= */
+        .home-shell { display: flex; flex-direction: column; gap: 12px; }
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 12px;
+            align-items: stretch;
+        }
+        .hv-clock-card { grid-column: span 12; justify-content: space-between; }
+        .hv-rhythm-card { grid-column: span 12; }
+        .hv-focus-card { grid-column: span 12; justify-content: space-between; }
+        .hv-cal-card { grid-column: span 12; }
+
+        @media (min-width: 768px) {
+            .hv-clock-card, .hv-rhythm-card, .hv-focus-card, .hv-cal-card { grid-column: span 6; }
+        }
+
+        @media (min-width: 1120px) {
+            body.view-home { height: 100vh; overflow: hidden; }
+            body.view-home .main-area {
+                height: calc(100vh - 56px);
+                padding: 12px 16px 14px;
+                display: flex;
+                flex-direction: column;
+            }
+            body.view-home #view-home.active { display: flex; flex: 1; min-height: 0; }
+            body.view-home .home-shell {
+                flex: 1;
+                min-height: 0;
+                display: grid;
+                grid-template-rows: 1fr auto;
+                gap: 12px;
+            }
+            body.view-home .home-grid {
+                min-height: 0;
+                grid-template-columns: 1.02fr 1.15fr 1.05fr 0.98fr;
+            }
+            .hv-clock-card, .hv-rhythm-card, .hv-focus-card, .hv-cal-card {
+                grid-column: span 1;
+                min-height: 0;
+                overflow-y: auto;
+            }
+            body[data-layout="standby"] .home-grid { grid-template-columns: 1.45fr 1fr 1fr; }
+            body[data-layout="standby"] .hv-cal-card { display: none; }
+            body[data-layout="command"] .home-grid { grid-template-columns: 0.92fr 1.38fr 1.12fr 0.95fr; }
+            body[data-layout="zen"] .home-grid { grid-template-columns: 1.2fr 1.2fr; }
+            body[data-layout="zen"] .hv-rhythm-card,
+            body[data-layout="zen"] .hv-cal-card { display: none; }
+        }
+
+        .clock-time {
+            font-family: var(--font-clock);
+            font-size: clamp(2.5rem, 4.1vw, 3.9rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            color: var(--card-ink);
+        }
+        .clock-date { font-size: 0.9rem; font-weight: 600; color: var(--card-muted); margin-top: 5px; }
+
+        .horizon-wrap { display: flex; flex-direction: column; gap: 5px; }
+        .horizon-bar {
+            height: 6px;
+            border-radius: 999px;
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            overflow: hidden;
+        }
+        .horizon-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--navy), var(--gold));
+            transition: width 0.5s ease;
+        }
+        .horizon-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            color: var(--card-muted);
+            font-weight: 600;
+        }
+
+        .tracker-strip { display: flex; flex-direction: column; gap: 6px; }
+        .tracker-chip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 11px;
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            font-size: 0.78rem;
+        }
+        .tracker-chip strong { color: var(--gold-ink); font-variant-numeric: tabular-nums; }
+
+        .pillar-box {
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .pillar-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+        .pillar-summary { font-size: 0.84rem; font-weight: 600; color: var(--card-ink); word-break: break-word; }
+
+        .quiet-list { display: flex; flex-direction: column; gap: 6px; }
+        .quiet-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 11px;
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            font-size: 0.82rem;
+            min-width: 0;
+        }
+        .quiet-item-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+        .quiet-title { font-weight: 600; color: var(--card-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .check-circle {
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            border: 2px solid var(--card-muted);
+            background: transparent;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.7rem;
+        }
+        .check-circle.done { background: var(--spor); border-color: var(--spor); }
+
+        .anchor-box {
+            padding: 9px 11px;
+            border-radius: 11px;
+            background: var(--surface-soft);
+            border: 1px dashed var(--line);
+            font-size: 0.8rem;
+            color: var(--card-ink);
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+        }
+        .anchor-box:hover { border-color: var(--gold); }
+
+        .micro-spotlight {
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .trace-dots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+        .trace-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+        }
+        .trace-dot.filled { background: var(--gold); border-color: var(--gold); }
+
+        /* Aylık Takvim */
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 4px;
+            text-align: center;
+        }
+        .cal-dow { font-size: 0.68rem; font-weight: 700; color: var(--card-muted); padding: 2px 0; }
+        .cal-cell {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--card-ink);
+            border-radius: 9px;
+            padding: 6px 2px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            font-family: inherit;
+        }
+        .cal-cell:hover { background: var(--surface-soft); }
+        .cal-cell.other { opacity: 0.35; }
+        .cal-cell.today { border-color: var(--gold); color: var(--gold-ink); font-weight: 800; }
+        .cal-cell.selected { background: var(--navy); color: var(--navy-contrast); }
+        .cal-dots { display: flex; gap: 2px; height: 4px; }
+        .cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+        .cal-accordion {
+            margin-top: 6px;
+            padding: 9px 11px;
+            border-radius: 12px;
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.78rem;
+        }
+
+        /* Yüzen Düşünce Bulutu */
+        .cloud-strip {
+            background: var(--surface);
+            color: var(--card-ink);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 10px 14px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .cloud-bubbles {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex: 1;
+            min-width: 0;
+        }
+        @keyframes breatheFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .thought-bubble {
+            border: 1px solid var(--line);
+            background: var(--surface-soft);
+            color: var(--card-ink);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            max-width: 240px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            animation: breatheFloat 9s ease-in-out infinite;
+            font-family: inherit;
+        }
+        .thought-bubble:nth-child(2n) { animation-duration: 11s; animation-delay: -3s; }
+        .thought-bubble:nth-child(3n) { animation-duration: 10s; animation-delay: -6s; }
+        .thought-bubble:hover { animation-play-state: paused; border-color: var(--gold); }
+        .cloud-strip.frozen .thought-bubble { animation: none; }
+
+        /* =========================================================
+           5. AJANDA, ODAK VE RİTİM & KASA SEKMELERİ
+           ========================================================= */
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(150px, 1fr));
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+        .week-col {
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            padding: 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-height: 140px;
+        }
+        .week-col.is-today { border: 2px solid var(--gold); }
+        .week-day-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--card-muted);
+        }
+        .week-item {
+            padding: 5px 7px;
+            border-radius: 8px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            font-size: 0.74rem;
+            color: var(--card-ink);
+            word-break: break-word;
+        }
+        .week-item.done { opacity: 0.55; text-decoration: line-through; }
+
+        .two-col { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+        .col-8 { grid-column: span 12; }
+        .col-4 { grid-column: span 12; }
+        .col-6 { grid-column: span 12; }
+        @media (min-width: 960px) {
+            .col-8 { grid-column: span 8; }
+            .col-4 { grid-column: span 4; }
+            .col-6 { grid-column: span 6; }
+        }
+
+        .task-card {
+            padding: 12px 14px;
+            border-radius: 13px;
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .task-card.done { opacity: 0.65; }
+        .step-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.78rem;
+            color: var(--card-ink);
+            padding: 3px 0;
+        }
+        .step-row.done span { text-decoration: line-through; opacity: 0.6; }
+
+        /* Odak Sekmesi */
+        .focus-layout {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .timer-display {
+            font-family: var(--font-clock);
+            font-size: clamp(3.4rem, 9vw, 5.2rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            font-variant-numeric: tabular-nums;
+            text-align: center;
+            color: var(--card-ink);
+            line-height: 1.05;
+        }
+
+        /* Ritim Bar Grafiği */
+        .bar-chart {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 8px;
+            align-items: end;
+            height: 130px;
+            padding-top: 16px;
+        }
+        .bar-col { display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
+        .bar-track { width: 100%; max-width: 34px; flex: 1; background: var(--surface-soft); border-radius: 8px; display: flex; align-items: flex-end; overflow: hidden; border: 1px solid var(--line); }
+        .bar-fill { width: 100%; background: linear-gradient(180deg, var(--gold), var(--navy)); border-radius: 6px 6px 0 0; min-height: 3px; transition: height 0.3s ease; }
+        .bar-lbl { font-size: 0.7rem; font-weight: 600; color: var(--card-muted); }
+
+        /* =========================================================
+           6. MODALLAR & ÖZEL RENK STÜDYOSU & TOAST
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 20, 0.58);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 80;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: var(--surface);
+            color: var(--card-ink);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 620px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 18px 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 8px; }
+        .theme-card {
+            border: 1.5px solid var(--line);
+            background: var(--surface-soft);
+            color: var(--card-ink);
+            border-radius: 12px;
+            padding: 9px 10px;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .theme-card.active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25); }
+        .theme-swatches { display: flex; gap: 4px; }
+        .theme-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.3); }
+
+        .color-studio {
+            padding: 12px;
+            border-radius: 14px;
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .color-channel {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--line);
+        }
+        .color-channel:last-child { border-bottom: none; padding-bottom: 0; }
+        .swatch-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .swatch-btn {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(128,128,128,0.4);
+            cursor: pointer;
+            padding: 0;
+        }
+        .hex-input {
+            width: 96px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            padding: 5px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--card-ink);
+        }
+
+        .toast-wrap {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 340px;
+        }
+        .toast {
+            background: var(--navy);
+            color: var(--navy-contrast);
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        @media (max-width: 640px) {
+            .topbar { padding: 9px 10px; }
+            .nav-tabs { width: 100%; justify-content: space-between; overflow-x: auto; }
+            .nav-tab { padding: 6px 9px; font-size: 0.75rem; }
+            .top-actions { width: 100%; justify-content: space-between; }
+            .main-area { padding: 10px 10px 26px; }
+        }
+    </style>
+</head>
+<body class="view-home" data-layout="standard" data-surface="clean">
+<div class="app-shell">
+    <!-- ÜST BAR -->
+    <header class="topbar">
+        <div class="brand">
+            <svg viewBox="0 0 128 128" aria-hidden="true">
+                <rect width="128" height="128" rx="30" fill="rgba(255,255,255,0.12)"/>
+                <circle cx="64" cy="64" r="44" fill="none" stroke="#d97706" stroke-width="8" opacity="0.45"/>
+                <circle cx="64" cy="64" r="28" fill="none" stroke="#f59e0b" stroke-width="9" opacity="0.82"/>
+                <circle cx="64" cy="64" r="12" fill="#fbbf24"/>
+            </svg>
+            <div>
+                OdakAlan
+                <span class="brand-sub" id="vaultHeaderStatus">Kasa Korunuyor</span>
+            </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Ana sekmeler">
+            <button class="nav-tab active" data-view="home" onclick="switchView('home')">🖥️ Oda Ekranı</button>
+            <button class="nav-tab" data-view="agenda" onclick="switchView('agenda')">📋 Ajanda</button>
+            <button class="nav-tab" data-view="focus" onclick="switchView('focus')">🎯 Odak</button>
+            <button class="nav-tab" data-view="rhythm" onclick="switchView('rhythm')">📊 Ritim & Kasa</button>
+        </nav>
+
+        <div class="top-actions">
+            <button class="top-btn" id="btnLowBattery" onclick="toggleLowBattery()" title="Düşük Pil / Sakin Gün Modu">🔋 Sakin Gün</button>
+            <button class="top-btn" id="btnWakeLock" onclick="toggleWakeLock()" title="Ekranı Açık Tut">☀️ Açık Tut</button>
+            <button class="top-btn" onclick="openAppearanceModal()" title="Görünüm & Renk Stüdyosu (T)">🎨 Görünüm</button>
+            <button class="top-btn gold" onclick="openWizardModal()" title="3 Adımlı Görev Sihirbazı (G)">🧭 Yeni Görev</button>
+        </div>
+    </header>
+
+    <main class="main-area">
+        <!-- =====================================================
+             SEKME 1: ODA EKRANI (HOMEVIEW)
+             ===================================================== -->
+        <section id="view-home" class="view-pane active">
+            <div class="home-shell">
+                <div class="home-grid">
+                    <!-- KART 1: SAAT, GÜN UFKU VE GÜN SAYAÇLARI -->
+                    <article class="card hv-clock-card">
+                        <div>
+                            <div class="card-head">
+                                <span class="card-title">🕒 Oda Saati</span>
+                                <span class="badge gold" id="hvModeBadge">Normal Ritim</span>
+                            </div>
+                            <div style="margin-top: 10px;">
+                                <div class="clock-time" id="hvClockTime">00:00</div>
+                                <div class="clock-date" id="hvClockDate">—</div>
+                            </div>
+                        </div>
+
+                        <div class="horizon-wrap">
+                            <div class="horizon-meta">
+                                <span>🌅 Gün Ufku (08:00–23:00)</span>
+                                <span id="hvHorizonLabel">%0</span>
+                            </div>
+                            <div class="horizon-bar"><div class="horizon-fill" id="hvHorizonFill" style="width:0%"></div></div>
+                        </div>
+
+                        <div>
+                            <div class="card-head" style="margin-bottom:6px;">
+                                <span class="card-title">⏳ Gün Sayaçları</span>
+                                <button class="mini-pill" onclick="switchView('agenda')">Düzenle</button>
+                            </div>
+                            <div class="tracker-strip" id="hvTrackersList"></div>
+                        </div>
+                    </article>
+
+                    <!-- KART 2: GÜNÜN RİTMİ (DUS, SPOR VE BUGÜNÜN İŞLERİ) -->
+                    <article class="card hv-rhythm-card">
+                        <div class="card-head">
+                            <span class="card-title">🧭 Günün Ritmi</span>
+                            <button class="mini-pill" onclick="syncAllBridges(true)">🔄 Eşitle</button>
+                        </div>
+
+                        <div class="pillar-box">
+                            <div class="pillar-top">
+                                <span class="badge dus" id="hvDusSubject">DUS</span>
+                                <div class="row-wrap">
+                                    <button class="mini-pill" onclick="startPillarFocus('dus')">▶ Başla</button>
+                                    <button class="mini-pill" onclick="openExternalPillar('dus')">DUS Aç ↗</button>
+                                </div>
+                            </div>
+                            <div class="pillar-summary" id="hvDusSummary">—</div>
+                        </div>
+
+                        <div class="pillar-box">
+                            <div class="pillar-top">
+                                <span class="badge spor">Spor & Hareket</span>
+                                <div class="row-wrap">
+                                    <button class="mini-pill" id="hvSporDoneBtn" onclick="toggleSporDone()">Planlandı</button>
+                                    <button class="mini-pill" onclick="openExternalPillar('spor')">Spor Aç ↗</button>
+                                </div>
+                            </div>
+                            <div class="pillar-summary" id="hvSporSummary">—</div>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap:6px; min-height:0;">
+                            <div class="card-head">
+                                <span class="card-title">📌 Bugünün İşleri</span>
+                                <span class="badge" id="hvTodayCount">0</span>
+                            </div>
+                            <div class="quiet-list" id="hvTodayTasks"></div>
+                        </div>
+                    </article>
+
+                    <!-- KART 3: ŞU ANKİ ODAK & BAĞLAM ÇAPASI -->
+                    <article class="card hv-focus-card">
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <div class="card-head">
+                                <span class="card-title">🎯 Şu Anki Odak</span>
+                                <span class="badge accent" id="hvFocusDomain">Genel</span>
+                            </div>
+
+                            <div style="font-size:1.1rem; font-weight:800; line-height:1.3; word-break:break-word;" id="hvFocusTitle">
+                                Odaklanılacak bir iş seç
+                            </div>
+
+                            <div class="anchor-box" onclick="editActiveAnchor()" title="Dönüş Çapasını Düzenle">
+                                <span>⚓</span>
+                                <span id="hvFocusAnchor">Başlamak için en küçük ilk adımı not et…</span>
+                            </div>
+
+                            <div class="micro-spotlight" id="hvMicroBox" style="display:none;">
+                                <div class="card-head">
+                                    <span class="card-title" id="hvMicroCounter">🧭 Sıradaki Adım</span>
+                                    <button class="mini-pill active-soft" onclick="completeNextMicroStep()">✓ Adımı Bitir</button>
+                                </div>
+                                <div style="font-size:0.84rem; font-weight:600;" id="hvMicroText"></div>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap:10px;">
+                            <div class="row-wrap">
+                                <button class="btn primary" style="flex:1;" onclick="quickStartFocus(appState.lowBattery ? 10 : 25)" id="hvStartFocusBtn">▶ 25 dk Odaklan</button>
+                                <button class="btn" onclick="switchView('focus')">Odak Ekranı</button>
+                            </div>
+                            <div>
+                                <div class="card-head" style="margin-bottom:5px;">
+                                    <span class="card-title">✨ Bugünkü Odak İzi</span>
+                                    <span class="badge gold" id="hvTraceMinutes">0 dk</span>
+                                </div>
+                                <div class="trace-dots" id="hvTraceDots"></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- KART 4: AYLIK TAKVİM + AÇILIR GÜN DETAYI -->
+                    <article class="card hv-cal-card">
+                        <div class="card-head">
+                            <span class="card-title" id="hvCalMonthTitle">📅 Takvim</span>
+                            <div class="row-wrap">
+                                <button class="mini-pill" onclick="shiftCalendarMonth(-1)">‹</button>
+                                <button class="mini-pill" onclick="jumpCalendarToday()">Bugün</button>
+                                <button class="mini-pill" onclick="shiftCalendarMonth(1)">›</button>
+                            </div>
+                        </div>
+                        <div class="cal-grid" id="hvCalendarGrid"></div>
+                        <div class="cal-accordion" id="hvCalDetail" style="display:none;"></div>
+                    </article>
+                </div>
+
+                <!-- YÜZEN DÜŞÜNCE BULUTU -->
+                <div class="cloud-strip" id="cloudStrip">
+                    <div class="row-wrap">
+                        <span class="card-title">☁️ Düşünce Bulutu</span>
+                        <button class="mini-pill" onclick="openQuickThoughtModal()" title="Hızlı Düşünce Yakala (N)">+ Bırak</button>
+                        <button class="mini-pill" id="btnFreezeCloud" onclick="toggleFreezeCloud()">⏸ Sakinleştir</button>
+                    </div>
+                    <div class="cloud-bubbles" id="cloudBubbles"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SEKME 2: AJANDA (TAM DEHB PLANLAYICI)
+             ===================================================== -->
+        <section id="view-agenda" class="view-pane">
+            <div class="card">
+                <div class="card-head">
+                    <span class="card-title">🗓️ Haftalık DUS & Spor Plan Panosu (Pzt–Paz)</span>
+                    <div class="row-wrap">
+                        <button class="mini-pill" onclick="syncAllBridges(true)">🔄 DUS/Spor Eşitle</button>
+                        <button class="mini-pill active-soft" onclick="openWizardModal()">🧭 3 Adımlı Sihirbaz</button>
+                    </div>
+                </div>
+                <div class="week-grid" id="agendaWeekGrid"></div>
+            </div>
+
+            <div class="two-col">
+                <!-- SOL: GÖREV PLANLAYICI -->
+                <div class="col-8" style="display:flex; flex-direction:column; gap:14px;">
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title">➕ Hızlı Görev Ekle</span>
+                            <button class="mini-pill" onclick="openWizardModal()">Büyük iş mi? Adımlara bölerek ekle →</button>
+                        </div>
+                        <form id="quickTaskForm" onsubmit="handleQuickTaskSubmit(event)" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:8px;">
+                            <input class="input" id="qtTitle" placeholder="Görev başlığı…" required style="grid-column: span 2;">
+                            <select class="select" id="qtDomain">
+                                <option value="Genel">Genel</option>
+                                <option value="DUS">DUS</option>
+                                <option value="Spor">Spor</option>
+                            </select>
+                            <input class="input" type="date" id="qtDate">
+                            <input class="input" type="number" id="qtMinutes" min="5" max="240" value="25" placeholder="dk">
+                            <input class="input" id="qtAnchor" placeholder="⚓ İlk küçük adım (isteğe bağlı)" style="grid-column: span 2;">
+                            <button class="btn primary" type="submit">Ekle</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title">📋 Görev Listesi</span>
+                            <div class="row-wrap" id="agendaDateFilters">
+                                <button class="mini-pill active-soft" data-df="today" onclick="setAgendaDateFilter('today')">Bugün</button>
+                                <button class="mini-pill" data-df="overdue" onclick="setAgendaDateFilter('overdue')">Önceki Günler</button>
+                                <button class="mini-pill" data-df="upcoming" onclick="setAgendaDateFilter('upcoming')">Yaklaşan</button>
+                                <button class="mini-pill" data-df="all" onclick="setAgendaDateFilter('all')">Tümü</button>
+                                <button class="mini-pill" data-df="archive" onclick="setAgendaDateFilter('archive')">Arşiv</button>
+                            </div>
+                        </div>
+                        <div class="row-wrap" id="agendaDomainFilters">
+                            <button class="mini-pill active-soft" data-dom="Tümü" onclick="setAgendaDomainFilter('Tümü')">Tüm Alanlar</button>
+                            <button class="mini-pill" data-dom="DUS" onclick="setAgendaDomainFilter('DUS')">DUS</button>
+                            <button class="mini-pill" data-dom="Spor" onclick="setAgendaDomainFilter('Spor')">Spor</button>
+                            <button class="mini-pill" data-dom="Genel" onclick="setAgendaDomainFilter('Genel')">Genel</button>
+                        </div>
+                        <div id="agendaTaskList" style="display:flex; flex-direction:column; gap:8px;"></div>
+                    </div>
+                </div>
+
+                <!-- SAĞ: GÜN SAYAÇLARI, RUTİNLER VE DÜŞÜNCE HAVUZU -->
+                <div class="col-4" style="display:flex; flex-direction:column; gap:14px;">
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title">⏳ Gün Sayaçları (Kaldı / Geçti)</span>
+                        </div>
+                        <form onsubmit="handleAddTracker(event)" style="display:flex; flex-direction:column; gap:7px;">
+                            <input class="input" id="trTitle" placeholder="Örn: DUS Sınavı veya Son Deneme" required>
+                            <div class="row-wrap">
+                                <select class="select" id="trType" style="flex:1;">
+                                    <option value="countdown">⏳ Kaç Gün Kaldı</option>
+                                    <option value="countup">⏱️ Kaç Gün Geçti</option>
+                                </select>
+                                <input class="input" type="date" id="trDate" required style="flex:1;">
+                            </div>
+                            <button class="btn primary" type="submit">Sayaç Ekle</button>
+                        </form>
+                        <div id="agendaTrackersList" style="display:flex; flex-direction:column; gap:6px;"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title">🔁 Günlük Rutinler</span>
+                        </div>
+                        <form onsubmit="handleAddRoutine(event)" style="display:flex; gap:6px;">
+                            <input class="input" id="rtTitle" placeholder="Yeni rutin…" required>
+                            <select class="select" id="rtDomain" style="width:92px;">
+                                <option value="Genel">Genel</option>
+                                <option value="DUS">DUS</option>
+                                <option value="Spor">Spor</option>
+                            </select>
+                            <button class="btn primary" type="submit">+</button>
+                        </form>
+                        <div id="agendaRoutineList" style="display:flex; flex-direction:column; gap:7px;"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title">☁️ Düşünce Havuzu</span>
+                            <button class="mini-pill" onclick="openQuickThoughtModal()">+ Ekle</button>
+                        </div>
+                        <div id="agendaThoughtList" style="display:flex; flex-direction:column; gap:6px;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SEKME 3: DERİN ODAK
+             ===================================================== -->
+        <section id="view-focus" class="view-pane">
+            <div class="focus-layout">
+                <div class="card">
+                    <div class="card-head">
+                        <span class="card-title">🎯 Derin Odak İstasyonu</span>
+                        <div class="row-wrap">
+                            <button class="mini-pill" id="btnChimeToggle" onclick="toggleChime()">🔔 Çan Açık</button>
+                            <select class="select" id="ambientSelect" onchange="setAmbientSound(this.value)" style="width:auto; padding:4px 10px; font-size:0.76rem;">
+                                <option value="off">🔇 Ortam Sesi: Kapalı</option>
+                                <option value="brown">🌊 Kahverengi Gürültü</option>
+                                <option value="rain">🌧️ Sakin Yağmur</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="text-align:center;">
+                        <span class="badge accent" id="fcDomain">Genel</span>
+                        <h2 style="margin:8px 0 4px; font-size:1.35rem; word-break:break-word;" id="fcTitle">Odaklanılacak iş seçilmedi</h2>
+                        <div class="muted" id="fcAnchorDisplay" style="cursor:pointer;" onclick="editActiveAnchor()">⚓ Dönüş çapası eklemek için tıkla</div>
+                    </div>
+
+                    <div class="timer-display" id="fcTimerDisplay">25:00</div>
+
+                    <div class="row-wrap" style="justify-content:center;">
+                        <button class="mini-pill" onclick="setFocusDuration(10)">10 dk</button>
+                        <button class="mini-pill" onclick="setFocusDuration(15)">15 dk</button>
+                        <button class="mini-pill" onclick="setFocusDuration(25)">25 dk</button>
+                        <button class="mini-pill" onclick="setFocusDuration(45)">45 dk</button>
+                    </div>
+
+                    <div class="row-wrap" style="justify-content:center;">
+                        <button class="btn primary" id="fcToggleBtn" onclick="toggleFocusTimer()">▶ Başlat</button>
+                        <button class="btn" onclick="resetFocusTimer()">↺ Sıfırla</button>
+                        <button class="btn gold" onclick="finishFocusNow()">✓ Bloğu Kaydet</button>
+                        <button class="btn" id="fcExternalBtn" style="display:none;" onclick="openActiveExternalApp()">Uygulamayı Aç ↗</button>
+                    </div>
+
+                    <!-- Şu Anki Tek Mikro Adım -->
+                    <div class="micro-spotlight">
+                        <div class="card-head">
+                            <span class="card-title" id="fcStepCounter">🧭 Mikro Adım Rehberi</span>
+                            <div class="row-wrap">
+                                <button class="mini-pill" onclick="breakdownActiveTask()">✨ Adımlara Böl</button>
+                                <button class="mini-pill active-soft" id="fcCompleteStepBtn" onclick="completeNextMicroStep()">✓ Bu Adımı Tamamla → Sıradaki</button>
+                            </div>
+                        </div>
+                        <div style="font-size:0.95rem; font-weight:700;" id="fcCurrentStepText">Bu görev için küçük adımlar oluşturmak üzere "Adımlara Böl"e basabilirsin.</div>
+                        <div id="fcAllStepsList" style="display:flex; flex-direction:column; gap:4px; margin-top:4px;"></div>
+                    </div>
+
+                    <!-- Odaktan Çıkmadan Düşünce Park Et -->
+                    <form onsubmit="handleFocusThoughtSubmit(event)" style="display:flex; gap:8px;">
+                        <input class="input" id="fcThoughtInput" placeholder="☁️ Aklına bir şey mi takıldı? Odaktan çıkmadan buluta bırak…">
+                        <button class="btn" type="submit">Park Et</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <span class="card-title">📌 Sıradaki Açık İşler</span>
+                    </div>
+                    <div id="fcQueueList" class="quiet-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SEKME 4: RİTİM, KÖPRÜ, KASA VE PWA
+             ===================================================== -->
+        <section id="view-rhythm" class="view-pane">
+            <div class="two-col" style="margin-top:0;">
+                <!-- 7 GÜNLÜK ODAK İZİ -->
+                <div class="col-6">
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title">📊 Son 7 Gün Yargısız Odak İzi</span>
+                            <span class="badge gold" id="rhythmWeekTotal">0 dk</span>
+                        </div>
+                        <div class="bar-chart" id="rhythmBarChart"></div>
+                        <div class="muted">Eksik günler sıfırlanmaz; yalnızca biriken odak dakikaların görünür.</div>
+                    </div>
+                </div>
+
+                <!-- DUS & SPOR ÜST YÖNETİCİ KÖPRÜSÜ -->
+                <div class="col-6">
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title">🔗 DUS & Spor Köprü Merkezi</span>
+                            <div class="row-wrap">
+                                <button class="mini-pill active-soft" onclick="syncAllBridges(true)">🔄 Eşitle</button>
+                                <label class="mini-pill" style="cursor:pointer;">📥 Köprü JSON Yükle<input type="file" accept=".json" style="display:none;" onchange="handleManualBridgeUpload(event)"></label>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                            <div>
+                                <label class="field-label">DUS Aktif Ders</label>
+                                <input class="input" id="cfgDusSubject" onchange="savePillarConfig()">
+                            </div>
+                            <div>
+                                <label class="field-label">DUS Uygulama URL</label>
+                                <input class="input" id="cfgDusUrl" placeholder="https://..." onchange="savePillarConfig()">
+                            </div>
+                            <div style="grid-column:span 2;">
+                                <label class="field-label">Bugünkü DUS Özeti</label>
+                                <input class="input" id="cfgDusSummary" onchange="savePillarConfig()">
+                            </div>
+                            <div>
+                                <label class="field-label">Bugünkü Spor Özeti</label>
+                                <input class="input" id="cfgSporSummary" onchange="savePillarConfig()">
+                            </div>
+                            <div>
+                                <label class="field-label">Spor Uygulama URL</label>
+                                <input class="input" id="cfgSporUrl" placeholder="https://..." onchange="savePillarConfig()">
+                            </div>
+                        </div>
+                        <div class="muted" id="bridgeStatusText">Son köprü kontrolü: —</div>
+                    </div>
+                </div>
+
+                <!-- ÇİFT KATMANLI GÜNCELLEME KORUMALI ARŞİV KASASI -->
+                <div class="col-6">
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title">🛡️ Güncelleme Korumalı Arşiv Kasası</span>
+                            <span class="badge spor" id="vaultBadgeCount">0 yedek</span>
+                        </div>
+                        <div class="muted">Verilerin hem <strong>localStorage</strong> hem de <strong>IndexedDB</strong> kasasında saklanır. Sürüm değişikliklerinde eski verin otomatik dondurulur.</div>
+                        <div class="row-wrap">
+                            <button class="btn primary" onclick="createManualVaultSnapshot()">📸 Anlık Yedek Al</button>
+                            <button class="btn" onclick="exportFullVaultPackage()">📦 Tam Kasa Paketi İndir</button>
+                            <label class="btn" style="cursor:pointer;">🔀 Birleştirerek Yükle<input type="file" accept=".json" style="display:none;" onchange="handleImportVault(event, true)"></label>
+                            <label class="btn" style="cursor:pointer;">📥 Üzerine Yükle<input type="file" accept=".json" style="display:none;" onchange="handleImportVault(event, false)"></label>
+                        </div>
+                        <div id="vaultSnapshotsList" style="display:flex; flex-direction:column; gap:6px; max-height:190px; overflow-y:auto;"></div>
+                    </div>
+                </div>
+
+                <!-- GOOGLE DRIVE, GEMİNİ VE PWA İNDİRİCİ -->
+                <div class="col-6" style="display:flex; flex-direction:column; gap:14px;">
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title">☁️ Google Drive & İsteğe Bağlı Gemini</span>
+                        </div>
+                        <div>
+                            <label class="field-label">Google OAuth Client ID (Drive Yedek & Köprü)</label>
+                            <input class="input" id="cfgDriveClientId" placeholder="xxxx.apps.googleusercontent.com" onchange="saveIntegrationKeys()">
+                        </div>
+                        <div class="row-wrap">
+                            <button class="btn primary" onclick="authorizeGoogleDrive()">🔑 Drive Yetkilendir</button>
+                            <button class="btn" onclick="backupToGoogleDrive()">⬆️ Drive'a Yedekle</button>
+                            <button class="btn" onclick="restoreFromGoogleDrive()">⬇️ Drive'dan Yükle</button>
+                        </div>
+                        <div>
+                            <label class="field-label">Gemini API Anahtarı (İsteğe bağlı — boşsa yerel DEHB şablonları çalışır)</label>
+                            <input class="input" type="password" id="cfgGeminiKey" placeholder="AIza..." onchange="saveIntegrationKeys()">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="card-title">📱 Uygulama Olarak Yükle (PWA) & Logo</span>
+                        </div>
+                        <div class="muted">GitHub Pages depona bu 4 dosyayı <code>index.html</code> yanına ekleyerek Android/PC'de gerçek uygulama olarak kurabilirsin:</div>
+                        <div class="row-wrap">
+                            <button class="btn" onclick="downloadPwaFile('manifest')">manifest.json</button>
+                            <button class="btn" onclick="downloadPwaFile('sw')">sw.js</button>
+                            <button class="btn" onclick="downloadPwaIcon(192)">icon-192.png</button>
+                            <button class="btn" onclick="downloadPwaIcon(512)">icon-512.png</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- =========================================================
+     MODAL 1: GÖRÜNÜM & ÖZEL RENK STÜDYOSU
+     ========================================================= -->
+<div class="modal-backdrop" id="appearanceModal" onclick="if(event.target===this) closeModal('appearanceModal')">
+    <div class="modal-box">
+        <div class="card-head">
+            <strong style="font-size:1.05rem;">🎨 Görünüm & Özel Renk Stüdyosu</strong>
+            <button class="mini-pill" onclick="closeModal('appearanceModal')">✕ Kapat</button>
+        </div>
+
+        <div>
+            <div class="field-label">8 Hazır Renk Teması</div>
+            <div class="theme-grid" id="themePresetGrid"></div>
+        </div>
+
+        <div class="color-studio">
+            <div class="card-head">
+                <strong style="font-size:0.86rem;">✨ Bağımsız 4 Kanallı Özel Renk Stüdyosu</strong>
+                <div class="row-wrap">
+                    <button class="mini-pill active-soft" onclick="applyDarkPaperLightCardPreset()">🌓 Koyu Zemin · Açık Blok</button>
+                    <button class="mini-pill" onclick="resetCustomColors()">↺ Sıfırla</button>
+                </div>
+            </div>
+            <div class="muted" id="contrastLiveStatus">Çift bölgeli otomatik WCAG kontrast koruması aktif.</div>
+
+            <!-- Kanal 1: --paper -->
+            <div class="color-channel">
+                <div class="card-head">
+                    <span class="field-label" style="margin:0;">1. Sayfa Arka Planı (<code>--paper</code>)</span>
+                    <div class="row-wrap">
+                        <input type="color" id="cp-paper" oninput="updateCustomColorChannel('paper', this.value)">
+                        <input type="text" class="hex-input" id="hex-paper" maxlength="7" oninput="handleHexInput('paper', this.value)">
+                    </div>
+                </div>
+                <div class="swatch-row" data-channel="paper">
+                    <button class="swatch-btn" style="background:#121C27" onclick="updateCustomColorChannel('paper','#121C27')"></button>
+                    <button class="swatch-btn" style="background:#090D14" onclick="updateCustomColorChannel('paper','#090D14')"></button>
+                    <button class="swatch-btn" style="background:#1E293B" onclick="updateCustomColorChannel('paper','#1E293B')"></button>
+                    <button class="swatch-btn" style="background:#16241F" onclick="updateCustomColorChannel('paper','#16241F')"></button>
+                    <button class="swatch-btn" style="background:#F6F4EF" onclick="updateCustomColorChannel('paper','#F6F4EF')"></button>
+                    <button class="swatch-btn" style="background:#EDF2EE" onclick="updateCustomColorChannel('paper','#EDF2EE')"></button>
+                </div>
+            </div>
+
+            <!-- Kanal 2: --surface -->
+            <div class="color-channel">
+                <div class="card-head">
+                    <span class="field-label" style="margin:0;">2. Kart & Blok Yüzeyi (<code>--surface</code>)</span>
+                    <div class="row-wrap">
+                        <input type="color" id="cp-surface" oninput="updateCustomColorChannel('surface', this.value)">
+                        <input type="text" class="hex-input" id="hex-surface" maxlength="7" oninput="handleHexInput('surface', this.value)">
+                    </div>
+                </div>
+                <div class="swatch-row" data-channel="surface">
+                    <button class="swatch-btn" style="background:#FAF9F6" onclick="updateCustomColorChannel('surface','#FAF9F6')"></button>
+                    <button class="swatch-btn" style="background:#FFFFFF" onclick="updateCustomColorChannel('surface','#FFFFFF')"></button>
+                    <button class="swatch-btn" style="background:#F3EADB" onclick="updateCustomColorChannel('surface','#F3EADB')"></button>
+                    <button class="swatch-btn" style="background:#121926" onclick="updateCustomColorChannel('surface','#121926')"></button>
+                    <button class="swatch-btn" style="background:#1A2040" onclick="updateCustomColorChannel('surface','#1A2040')"></button>
+                    <button class="swatch-btn" style="background:#142620" onclick="updateCustomColorChannel('surface','#142620')"></button>
+                </div>
+            </div>
+
+            <!-- Kanal 3: --navy -->
+            <div class="color-channel">
+                <div class="card-head">
+                    <span class="field-label" style="margin:0;">3. Üst Bar & Ana Vurgu (<code>--navy</code>)</span>
+                    <div class="row-wrap">
+                        <input type="color" id="cp-navy" oninput="updateCustomColorChannel('navy', this.value)">
+                        <input type="text" class="hex-input" id="hex-navy" maxlength="7" oninput="handleHexInput('navy', this.value)">
+                    </div>
+                </div>
+                <div class="swatch-row" data-channel="navy">
+                    <button class="swatch-btn" style="background:#1E293B" onclick="updateCustomColorChannel('navy','#1E293B')"></button>
+                    <button class="swatch-btn" style="background:#1D3557" onclick="updateCustomColorChannel('navy','#1D3557')"></button>
+                    <button class="swatch-btn" style="background:#244034" onclick="updateCustomColorChannel('navy','#244034')"></button>
+                    <button class="swatch-btn" style="background:#4A3728" onclick="updateCustomColorChannel('navy','#4A3728')"></button>
+                    <button class="swatch-btn" style="background:#312E81" onclick="updateCustomColorChannel('navy','#312E81')"></button>
+                    <button class="swatch-btn" style="background:#0F172A" onclick="updateCustomColorChannel('navy','#0F172A')"></button>
+                </div>
+            </div>
+
+            <!-- Kanal 4: --gold -->
+            <div class="color-channel">
+                <div class="card-head">
+                    <span class="field-label" style="margin:0;">4. İşaret / İkincil Vurgu (<code>--gold</code>)</span>
+                    <div class="row-wrap">
+                        <input type="color" id="cp-gold" oninput="updateCustomColorChannel('gold', this.value)">
+                        <input type="text" class="hex-input" id="hex-gold" maxlength="7" oninput="handleHexInput('gold', this.value)">
+                    </div>
+                </div>
+                <div class="swatch-row" data-channel="gold">
+                    <button class="swatch-btn" style="background:#D97706" onclick="updateCustomColorChannel('gold','#D97706')"></button>
+                    <button class="swatch-btn" style="background:#F59E0B" onclick="updateCustomColorChannel('gold','#F59E0B')"></button>
+                    <button class="swatch-btn" style="background:#C27824" onclick="updateCustomColorChannel('gold','#C27824')"></button>
+                    <button class="swatch-btn" style="background:#E07A5F" onclick="updateCustomColorChannel('gold','#E07A5F')"></button>
+                    <button class="swatch-btn" style="background:#0D9488" onclick="updateCustomColorChannel('gold','#0D9488')"></button>
+                    <button class="swatch-btn" style="background:#6366F1" onclick="updateCustomColorChannel('gold','#6366F1')"></button>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+                <label class="field-label">Oda Ekranı Yerleşimi</label>
+                <select class="select" id="cfgLayout" onchange="updateDisplayPref('layout', this.value)">
+                    <option value="standard">Standart HomeView (4 Kart)</option>
+                    <option value="standby">StandBy Saat Odaklı</option>
+                    <option value="command">DUS & Spor Komuta</option>
+                    <option value="zen">Ultra Sakin (Zen)</option>
+                </select>
+            </div>
+            <div>
+                <label class="field-label">Saat Tipografisi</label>
+                <select class="select" id="cfgClockFont" onchange="updateDisplayPref('clockFont', this.value)">
+                    <option value="sans">Modern (Inter)</option>
+                    <option value="serif">Klasik (Playfair)</option>
+                    <option value="mono">Teknik (JetBrains Mono)</option>
+                </select>
+            </div>
+            <div>
+                <label class="field-label">Yazı Ölçeği</label>
+                <select class="select" id="cfgScale" onchange="updateDisplayPref('scale', this.value)">
+                    <option value="0.92">Kompakt</option>
+                    <option value="1">Normal</option>
+                    <option value="1.08">Büyük</option>
+                </select>
+            </div>
+            <div>
+                <label class="field-label">Kart Yüzeyi</label>
+                <select class="select" id="cfgSurfaceStyle" onchange="updateDisplayPref('surfaceStyle', this.value)">
+                    <option value="clean">Temiz Gölgeli</option>
+                    <option value="glass">Cam Derinlik</option>
+                    <option value="flat">Çizgili Sade</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row-wrap">
+            <label class="mini-pill" style="cursor:pointer;">
+                <input type="checkbox" id="cfgReducedMotion" onchange="updateDisplayPref('reducedMotion', this.checked)"> Hareketi Azalt
+            </label>
+            <label class="mini-pill" style="cursor:pointer;">
+                <input type="checkbox" id="cfgAutoNight" onchange="updateDisplayPref('autoNight', this.checked)"> Otomatik Gece (20:00–07:00)
+            </label>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     MODAL 2: 3 ADIMLI YÖNLENDİRMELİ GÖREV SİHİRBAZI
+     ========================================================= -->
+<div class="modal-backdrop" id="wizardModal" onclick="if(event.target===this) closeModal('wizardModal')">
+    <div class="modal-box">
+        <div class="card-head">
+            <strong style="font-size:1.05rem;">🧭 3 Adımlı DEHB Görev Sihirbazı</strong>
+            <button class="mini-pill" onclick="closeModal('wizardModal')">✕ Kapat</button>
+        </div>
+        <div class="row-wrap">
+            <span class="badge" id="wizStepBadge1">1. Ne Yapacaksın?</span>
+            <span class="badge" id="wizStepBadge2">2. İlk 2 Dakika</span>
+            <span class="badge" id="wizStepBadge3">3. Mikro Adımlar</span>
+        </div>
+
+        <div id="wizPane1" style="display:flex; flex-direction:column; gap:10px;">
+            <div>
+                <label class="field-label">Görevin adı ne?</label>
+                <input class="input" id="wizTitle" placeholder="Örn: Periodontoloji çıkmış sorularını çöz">
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+                <div>
+                    <label class="field-label">Alan</label>
+                    <select class="select" id="wizDomain">
+                        <option value="DUS">DUS</option>
+                        <option value="Spor">Spor</option>
+                        <option value="Genel">Genel</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Planlı Gün</label>
+                    <input class="input" type="date" id="wizDate">
+                </div>
+                <div>
+                    <label class="field-label">Tahmini Süre (dk)</label>
+                    <input class="input" type="number" id="wizMinutes" value="25" min="5" max="240">
+                </div>
+            </div>
+            <div class="row-wrap" style="justify-content:flex-end;">
+                <button class="btn primary" onclick="goWizardStep(2)">İleri →</button>
+            </div>
+        </div>
+
+        <div id="wizPane2" style="display:none; flex-direction:column; gap:10px;">
+            <div class="muted">Başlamak gözünde büyüyorsa, sadece <strong>2 dakikalık en küçük giriş adımını</strong> seç:</div>
+            <div class="row-wrap">
+                <button class="mini-pill" onclick="setWizAnchor('Sadece notları/uygulamayı açıp başlığa 2 dk göz at')">📖 Sadece açıp göz at</button>
+                <button class="mini-pill" onclick="setWizAnchor('İlk 3 soruyu süresiz ve sakinçe oku')">✍️ İlk 3 soru</button>
+                <button class="mini-pill" onclick="setWizAnchor('Spor kıyafetini giy ve 2 dk esneme yap')">🏃 Kıyafet + 2 dk esneme</button>
+            </div>
+            <div>
+                <label class="field-label">⚓ Dönüş / Başlangıç Çapası</label>
+                <input class="input" id="wizAnchor" placeholder="Örn: Syf 42 özet tablosunu aç…">
+            </div>
+            <div class="row-wrap" style="justify-content:space-between;">
+                <button class="btn" onclick="goWizardStep(1)">← Geri</button>
+                <button class="btn primary" onclick="goWizardStep(3)">Adımlara Böl →</button>
+            </div>
+        </div>
+
+        <div id="wizPane3" style="display:none; flex-direction:column; gap:10px;">
+            <div class="card-head">
+                <span class="muted">Her satıra 1 küçük adım yazabilir veya otomatik üretebilirsin:</span>
+                <button class="mini-pill active-soft" onclick="generateWizardMicroSteps()">✨ Otomatik Parçala</button>
+            </div>
+            <textarea class="textarea" id="wizStepsText" rows="5" placeholder="Adım 1&#10;Adım 2&#10;Adım 3"></textarea>
+            <div class="row-wrap" style="justify-content:space-between;">
+                <button class="btn" onclick="goWizardStep(2)">← Geri</button>
+                <button class="btn gold" onclick="saveWizardTask()">✓ Görevi Kaydet & Odaklan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     MODAL 3: HIZLI DÜZENLEME / DÜŞÜNCE AKSİYON MODALI
+     ========================================================= -->
+<div class="modal-backdrop" id="quickDialogModal" onclick="if(event.target===this) closeModal('quickDialogModal')">
+    <div class="modal-box" style="max-width:440px;">
+        <div class="card-head">
+            <strong id="qdTitle">Hızlı İşlem</strong>
+            <button class="mini-pill" onclick="closeModal('quickDialogModal')">✕</button>
+        </div>
+        <div id="qdBody" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+</div>
+
+<!-- TOAST BİLDİRİM ALANI -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* =====================================================================
+   BÖLÜM 1: SABİTLER, YEREL TARİH VE GÜVENLİ TARİH NORMALİZASYONU
+   ===================================================================== */
+const APP_VERSION = '4.2.0';
+const STORAGE_KEY = 'odakalan_state_v4';
+const VAULT_LS_KEY = 'odakalan_vault_snapshots_v4';
+const IDB_NAME = 'OdakAlanVaultDB';
+const IDB_STORE = 'vault';
+
+const THEME_PRESETS = [
+    { id: 'ivory', name: 'Fildişi', colors: ['#f6f4ef', '#ffffff', '#1e293b', '#d97706'] },
+    { id: 'standby', name: 'StandBy OLED', colors: ['#090d14', '#121926', '#1e293b', '#f59e0b'] },
+    { id: 'sage', name: 'Adaçayı', colors: ['#edf2ee', '#fbfdfb', '#244034', '#c27824'] },
+    { id: 'nordic', name: 'Kuzey Mavisi', colors: ['#eef3f8', '#ffffff', '#1d3557', '#d96b4f'] },
+    { id: 'midnight', name: 'Gece İndigo', colors: ['#11152c', '#1a2040', '#2b3566', '#fbbf24'] },
+    { id: 'sepia', name: 'Sıcak Sepya', colors: ['#f3eadb', '#fcf8f0', '#4a3728', '#b45309'] },
+    { id: 'forest', name: 'Orman Gecesi', colors: ['#0d1915', '#142620', '#1f4035', '#eab308'] },
+    { id: 'contrast', name: 'Yüksek Kontrast', colors: ['#000000', '#111111', '#222222', '#facc15'] }
+];
+
+function getTodayStr(dateObj = new Date()) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+}
+
+function addDaysStr(baseStr, delta) {
+    const [y, m, d] = baseStr.split('-').map(Number);
+    const dt = new Date(y, m - 1, d + delta);
+    return getTodayStr(dt);
+}
+
+function getMondayOfWeek(dateStr) {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    const day = dt.getDay();
+    const diff = day === 0 ? -6 : 1 - day;
+    dt.setDate(dt.getDate() + diff);
+    return getTodayStr(dt);
+}
+
+function diffDays(targetStr, baseStr = getTodayStr()) {
+    const [ty, tm, td] = targetStr.split('-').map(Number);
+    const [by, bm, bd] = baseStr.split('-').map(Number);
+    const tUtc = Date.UTC(ty, tm - 1, td);
+    const bUtc = Date.UTC(by, bm - 1, bd);
+    return Math.round((tUtc - bUtc) / 86400000);
+}
+
+/* DUS ve Spor köprülerinden gelen tüm tarih biçimlerini güvenli YYYY-MM-DD'ye çevirir */
+function normalizeDateStr(raw, fallbackDate = getTodayStr()) {
+    if (!raw && raw !== 0) return fallbackDate;
+    if (raw instanceof Date && !isNaN(raw)) return getTodayStr(raw);
+    const str = String(raw).trim();
+    if (!str) return fallbackDate;
+
+    // 1. YYYY-MM-DD (tam veya ISO timestamp başlangıcı)
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+    if (/^\d{4}-\d{2}-\d{2}T/.test(str)) {
+        const parsed = new Date(str);
+        return isNaN(parsed) ? str.slice(0, 10) : getTodayStr(parsed);
+    }
+
+    // 2. DD.MM.YYYY veya DD/MM/YYYY
+    const trMatch = str.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+    if (trMatch) {
+        const dd = trMatch[1].padStart(2, '0');
+        const mm = trMatch[2].padStart(2, '0');
+        return `${trMatch[3]}-${mm}-${dd}`;
+    }
+
+    // 3. Gün adları (Pazartesi..Pazar / Monday..Sunday) -> mevcut haftanın ilgili günü
+    const lower = str.toLowerCase();
+    const dayMap = {
+        'pazartesi': 0, 'pzt': 0, 'monday': 0, 'mon': 0,
+        'salı': 1, 'sali': 1, 'sal': 1, 'tuesday': 1, 'tue': 1,
+        'çarşamba': 2, 'carsamba': 2, 'çar': 2, 'wednesday': 2, 'wed': 2,
+        'perşembe': 3, 'persembe': 3, 'per': 3, 'thursday': 3, 'thu': 3,
+        'cuma': 4, 'cum': 4, 'friday': 4, 'fri': 4,
+        'cumartesi': 5, 'cmt': 5, 'saturday': 5, 'sat': 5,
+        'pazar': 6, 'paz': 6, 'sunday': 6, 'sun': 6
+    };
+    if (lower in dayMap) {
+        return addDaysStr(getMondayOfWeek(getTodayStr()), dayMap[lower]);
+    }
+    if (lower === 'bugün' || lower === 'bugun' || lower === 'today') return getTodayStr();
+    if (lower === 'yarın' || lower === 'yarin' || lower === 'tomorrow') return addDaysStr(getTodayStr(), 1);
+
+    const parsed = new Date(str);
+    return isNaN(parsed) ? fallbackDate : getTodayStr(parsed);
+}
+
+function formatShortDateBadge(dateStr) {
+    const today = getTodayStr();
+    if (dateStr === today) return '📅 Bugün';
+    if (dateStr === addDaysStr(today, 1)) return '📅 Yarın';
+    if (dateStr === addDaysStr(today, -1)) return '📅 Dün';
+    const parts = dateStr.split('-');
+    return parts.length === 3 ? `📅 ${parts[2]}.${parts[1]}` : dateStr;
+}
+
+function escapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+/* =====================================================================
+   BÖLÜM 2: WCAG ÇİFT BÖLGELİ OTOMATİK KONTRAST MOTORU
+   ===================================================================== */
+function normalizeHex(val) {
+    if (!val) return null;
+    let s = String(val).trim().replace(/^#/, '');
+    if (/^[0-9a-fA-F]{3}$/.test(s)) s = s.split('').map(c => c + c).join('');
+    return /^[0-9a-fA-F]{6}$/.test(s) ? '#' + s.toLowerCase() : null;
+}
+
+function hexToRgb(hex) {
+    const h = normalizeHex(hex) || '#1e293b';
+    return {
+        r: parseInt(h.slice(1, 3), 16),
+        g: parseInt(h.slice(3, 5), 16),
+        b: parseInt(h.slice(5, 7), 16)
+    };
+}
+
+function rgbToHex(r, g, b) {
+    const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+    return '#' + [clamp(r), clamp(g), clamp(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+function mixHex(hex1, hex2, ratio) {
+    const a = hexToRgb(hex1), b = hexToRgb(hex2);
+    return rgbToHex(
+        a.r + (b.r - a.r) * ratio,
+        a.g + (b.g - a.g) * ratio,
+        a.b + (b.b - a.b) * ratio
+    );
+}
+
+function getRelativeLuminance(hex) {
+    const { r, g, b } = hexToRgb(hex);
+    const toLin = v => {
+        const s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+}
+
+function getContrastRatio(hex1, hex2) {
+    const l1 = getRelativeLuminance(hex1);
+    const l2 = getRelativeLuminance(hex2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+/* Yazı/rozet rengini arka plana karşı en az 4.6:1 kontrast oranına çeker */
+function ensureContrast(fgHex, bgHex, minRatio = 4.6) {
+    if (getContrastRatio(fgHex, bgHex) >= minRatio) return fgHex;
+    const bgDark = getRelativeLuminance(bgHex) < 0.36;
+    const target = bgDark ? '#ffffff' : '#0b111c';
+    for (let step = 0.12; step <= 1.01; step += 0.08) {
+        const candidate = mixHex(fgHex, target, Math.min(1, step));
+        if (getContrastRatio(candidate, bgHex) >= minRatio) return candidate;
+    }
+    return target;
+}
+
+function applyAppearance() {
+    const root = document.documentElement;
+    const body = document.body;
+    const prefs = appState.display;
+
+    let activeTheme = prefs.theme || 'ivory';
+    if (prefs.autoNight && !prefs.customColors?.enabled) {
+        const h = new Date().getHours();
+        if (h >= 20 || h < 7) activeTheme = 'standby';
+    }
+
+    const customVars = [
+        '--paper', '--surface', '--surface-soft', '--navy', '--gold',
+        '--bg-ink', '--bg-muted', '--bg-line',
+        '--card-ink', '--card-muted', '--line',
+        '--navy-contrast', '--gold-contrast', '--accent-ink', '--gold-ink',
+        '--dus', '--spor', '--warn'
+    ];
+
+    if (prefs.customColors && prefs.customColors.enabled) {
+        root.setAttribute('data-theme', 'custom');
+        const c = prefs.customColors;
+        const paper = normalizeHex(c.paper) || '#121c27';
+        const surface = normalizeHex(c.surface) || '#faf9f6';
+        const navy = normalizeHex(c.navy) || '#1e293b';
+        const gold = normalizeHex(c.gold) || '#d97706';
+
+        const paperDark = getRelativeLuminance(paper) < 0.36;
+        const cardDark = getRelativeLuminance(surface) < 0.36;
+
+        const bgInk = paperDark ? '#f8fafc' : '#111827';
+        const bgMuted = ensureContrast(paperDark ? '#94a3b8' : '#4b5563', paper, 4.6);
+        const bgLine = paperDark ? 'rgba(248,250,252,0.16)' : 'rgba(17,24,39,0.14)';
+
+        const cardInk = cardDark ? '#f8fafc' : '#111827';
+        const cardMuted = ensureContrast(cardDark ? '#94a3b8' : '#4b5563', surface, 4.6);
+        const surfaceSoft = mixHex(surface, cardDark ? '#ffffff' : '#0f172a', cardDark ? 0.08 : 0.045);
+        const line = cardDark ? 'rgba(248,250,252,0.14)' : 'rgba(15,23,42,0.12)';
+
+        const navyContrast = getContrastRatio('#ffffff', navy) >= getContrastRatio('#0f172a', navy) ? '#ffffff' : '#0f172a';
+        const goldContrast = getContrastRatio('#ffffff', gold) >= getContrastRatio('#0f172a', gold) ? '#ffffff' : '#0f172a';
+        const accentInk = ensureContrast(navy, surface, 4.6);
+        const goldInk = ensureContrast(gold, surface, 4.6);
+        const dusColor = ensureContrast(cardDark ? '#60a5fa' : '#2563eb', surface, 4.6);
+        const sporColor = ensureContrast(cardDark ? '#4ade80' : '#15803d', surface, 4.6);
+
+        root.style.setProperty('--paper', paper);
+        root.style.setProperty('--surface', surface);
+        root.style.setProperty('--surface-soft', surfaceSoft);
+        root.style.setProperty('--navy', navy);
+        root.style.setProperty('--gold', gold);
+        root.style.setProperty('--bg-ink', bgInk);
+        root.style.setProperty('--bg-muted', bgMuted);
+        root.style.setProperty('--bg-line', bgLine);
+        root.style.setProperty('--card-ink', cardInk);
+        root.style.setProperty('--card-muted', cardMuted);
+        root.style.setProperty('--line', line);
+        root.style.setProperty('--navy-contrast', navyContrast);
+        root.style.setProperty('--gold-contrast', goldContrast);
+        root.style.setProperty('--accent-ink', accentInk);
+        root.style.setProperty('--gold-ink', goldInk);
+        root.style.setProperty('--dus', dusColor);
+        root.style.setProperty('--spor', sporColor);
+        root.style.setProperty('--warn', goldInk);
+
+        const statusEl = document.getElementById('contrastLiveStatus');
+        if (statusEl) {
+            const rBg = getContrastRatio(bgInk, paper).toFixed(1);
+            const rCard = getContrastRatio(cardInk, surface).toFixed(1);
+            statusEl.textContent = `Çift bölge aktif · Zemin kontrastı ${rBg}:1 · Kart kontrastı ${rCard}:1`;
+        }
+    } else {
+        customVars.forEach(v => root.style.removeProperty(v));
+        root.setAttribute('data-theme', activeTheme);
+    }
+
+    body.setAttribute('data-layout', prefs.layout || 'standard');
+    body.setAttribute('data-surface', prefs.surfaceStyle || 'clean');
+    body.classList.toggle('reduced-motion', !!prefs.reducedMotion);
+
+    const fontMap = {
+        sans: "'Inter', system-ui, sans-serif",
+        serif: "'Playfair Display', Georgia, serif",
+        mono: "'JetBrains Mono', monospace"
+    };
+    root.style.setProperty('--font-clock', fontMap[prefs.clockFont] || fontMap.sans);
+    root.style.setProperty('--scale', String(prefs.scale || 1));
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+        metaTheme.setAttribute('content', getComputedStyle(root).getPropertyValue('--navy').trim() || '#1e293b');
+    }
+}
+
+/* =====================================================================
+   BÖLÜM 3: ÇİFT KATMANLI ARŞİV KASASI (localStorage + IndexedDB)
+   ===================================================================== */
+const VaultIDB = {
+    open() {
+        return new Promise((resolve, reject) => {
+            if (!window.indexedDB) return resolve(null);
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = e => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+        });
+    },
+    async put(key, val) {
+        try {
+            const db = await this.open();
+            if (!db) return;
+            await new Promise((res, rej) => {
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).put(val, key);
+                tx.oncomplete = res;
+                tx.onerror = rej;
+            });
+        } catch (e) { /* sessiz fallback */ }
+    },
+    async get(key) {
+        try {
+            const db = await this.open();
+            if (!db) return null;
+            return await new Promise((res, rej) => {
+                const tx = db.transaction(IDB_STORE, 'readonly');
+                const req = tx.objectStore(IDB_STORE).get(key);
+                req.onsuccess = () => res(req.result || null);
+                req.onerror = rej;
+            });
+        } catch (e) { return null; }
+    }
+};
+
+function getDefaultState() {
+    const today = getTodayStr();
+    return {
+        version: APP_VERSION,
+        lastActiveDate: today,
+        lowBattery: false,
+        cloudFrozen: false,
+        chimeEnabled: true,
+        activeTaskId: 't-dus-1',
+        pillars: {
+            dus: {
+                subject: 'Periodontoloji',
+                summary: 'Gingival hastalıklar özet tekrarı + 25 soru',
+                completed: false,
+                contextAnchor: 'Syf 42 sınıflama tablosundan devam et',
+                appUrl: ''
+            },
+            spor: {
+                summary: '30 dk kürek veya tempolu yürüyüş + esneme',
+                completed: false,
+                contextAnchor: 'Önce 5 dk ısınma ile başla',
+                appUrl: ''
+            }
+        },
+        tasks: [
+            {
+                id: 't-dus-1',
+                title: 'Periodontoloji özet notları & 25 soru',
+                domain: 'DUS',
+                dueDate: today,
+                estMinutes: 35,
+                completed: false,
+                contextAnchor: 'Not defterini açıp son işaretli başlığa bak',
+                steps: [
+                    { text: 'Notları aç ve başlıkları 2 dk tara', done: false },
+                    { text: 'İlk 10 soruyu sakinçe çöz', done: false },
+                    { text: 'Yanlışları tek cümleyle not al', done: false }
+                ]
+            },
+            {
+                id: 't-spor-1',
+                title: '30 dk hareket & esneme bloğu',
+                domain: 'Spor',
+                dueDate: today,
+                estMinutes: 30,
+                completed: false,
+                contextAnchor: 'Kıyafeti giyip 3 dk ısın',
+                steps: [
+                    { text: '5 dk hafif ısınma', done: false },
+                    { text: '20 dk ana tempo', done: false },
+                    { text: '5 dk sakin esneme', done: false }
+                ]
+            }
+        ],
+        routines: [
+            { id: 'r-1', title: 'Sabah su + kısa gün niyeti', domain: 'Genel', showOnCal: true, history: {} },
+            { id: 'r-2', title: 'Akşam 10 dk DUS hızlı tekrar', domain: 'DUS', showOnCal: true, history: {} }
+        ],
+        thoughts: [
+            { id: 'th-1', text: 'DUS deneme analizi şablonunu güncelle', createdAt: new Date().toISOString() },
+            { id: 'th-2', text: 'Akşam esneme listesine omuz açma ekle', createdAt: new Date().toISOString() }
+        ],
+        dayTrackers: [
+            { id: 'tr-1', title: 'DUS Sınavı', type: 'countdown', date: addDaysStr(today, 95), pinHome: true },
+            { id: 'tr-2', title: 'Son Deneme', type: 'countup', date: addDaysStr(today, -4), pinHome: true }
+        ],
+        focusLogs: {}, // { 'YYYY-MM-DD': minutes }
+        bridgeMeta: { lastSyncAt: null, sources: {} },
+        integrations: { driveClientId: '', geminiKey: '' },
+        display: {
+            theme: 'ivory',
+            layout: 'standard',
+            clockFont: 'sans',
+            scale: 1,
+            surfaceStyle: 'clean',
+            reducedMotion: false,
+            autoNight: false,
+            customColors: { enabled: false, paper: '#121c27', surface: '#faf9f6', navy: '#1e293b', gold: '#d97706' }
+        }
+    };
+}
+
+function normalizeState(raw) {
+    const def = getDefaultState();
+    const s = Object.assign({}, def, raw || {});
+    s.pillars = {
+        dus: Object.assign({}, def.pillars.dus, s.pillars?.dus || {}),
+        spor: Object.assign({}, def.pillars.spor, s.pillars?.spor || {})
+    };
+    s.integrations = Object.assign({}, def.integrations, s.integrations || {});
+    s.display = Object.assign({}, def.display, s.display || {});
+    s.display.customColors = Object.assign({}, def.display.customColors, s.display.customColors || {});
+    s.focusLogs = s.focusLogs || {};
+    s.bridgeMeta = s.bridgeMeta || { lastSyncAt: null, sources: {} };
+    s.tasks = Array.isArray(s.tasks) ? s.tasks.map(t => ({
+        id: t.id || ('t-' + Math.random().toString(36).slice(2, 9)),
+        externalId: t.externalId || null,
+        bridgeSource: t.bridgeSource || null,
+        title: String(t.title || 'İsimsiz görev'),
+        domain: ['DUS', 'Spor', 'Genel'].includes(t.domain) ? t.domain : 'Genel',
+        dueDate: normalizeDateStr(t.dueDate || t.date || t.scheduledDate, getTodayStr()),
+        estMinutes: Math.max(5, Number(t.estMinutes) || 25),
+        completed: !!t.completed,
+        contextAnchor: String(t.contextAnchor || ''),
+        steps: Array.isArray(t.steps) ? t.steps.map(st => typeof st === 'string' ? { text: st, done: false } : { text: String(st.text || ''), done: !!st.done }).filter(st => st.text) : []
+    })) : def.tasks;
+    s.routines = Array.isArray(s.routines) ? s.routines : def.routines;
+    s.thoughts = Array.isArray(s.thoughts) ? s.thoughts : def.thoughts;
+    s.dayTrackers = Array.isArray(s.dayTrackers) ? s.dayTrackers.map(tr => ({
+        id: tr.id || ('tr-' + Math.random().toString(36).slice(2, 8)),
+        externalId: tr.externalId || null,
+        title: String(tr.title || 'Sayaç'),
+        type: tr.type === 'countup' ? 'countup' : 'countdown',
+        date: normalizeDateStr(tr.date, getTodayStr()),
+        pinHome: tr.pinHome !== false
+    })) : def.dayTrackers;
+    return s;
+}
+
+let appState = getDefaultState();
+let vaultSnapshots = [];
+let currentView = 'home';
+let agendaDateFilter = 'today';
+let agendaDomainFilter = 'Tümü';
+let calCursor = new Date();
+let calSelectedDate = getTodayStr();
+let calDetailOpen = false;
+let focusDurationMin = 25;
+let focusRemainingSec = 25 * 60;
+let focusTimerInterval = null;
+let wakeLockSentinel = null;
+let driveAccessToken = null;
+let audioCtx = null;
+let ambientNodes = null;
+let wizardSourceThoughtId = null;
+
+function loadVaultSnapshotsLS() {
+    try {
+        const raw = localStorage.getItem(VAULT_LS_KEY);
+        return raw ? JSON.parse(raw) : [];
+    } catch { return []; }
+}
+
+function saveVaultSnapshots() {
+    if (vaultSnapshots.length > 18) vaultSnapshots = vaultSnapshots.slice(0, 18);
+    try { localStorage.setItem(VAULT_LS_KEY, JSON.stringify(vaultSnapshots)); } catch {}
+    VaultIDB.put('snapshots', vaultSnapshots);
+    updateVaultHeaderStatus();
+}
+
+function createVaultSnapshot(reason = 'Manuel Yedek', stateObj = appState) {
+    const snap = {
+        id: 'snap-' + Date.now(),
+        createdAt: new Date().toISOString(),
+        version: stateObj.version || APP_VERSION,
+        reason,
+        data: JSON.parse(JSON.stringify(stateObj))
+    };
+    vaultSnapshots.unshift(snap);
+    saveVaultSnapshots();
+}
+
+function updateVaultHeaderStatus() {
+    const el = document.getElementById('vaultHeaderStatus');
+    const badge = document.getElementById('vaultBadgeCount');
+    if (el) el.textContent = `Kasa Aktif · ${vaultSnapshots.length} yedek`;
+    if (badge) badge.textContent = `${vaultSnapshots.length} yedek`;
+}
+
+function persistState() {
+    appState.version = APP_VERSION;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
+    VaultIDB.put('activeState', appState);
+}
+
+async function initAppStorage() {
+    vaultSnapshots = loadVaultSnapshotsLS();
+    const idbSnaps = await VaultIDB.get('snapshots');
+    if (Array.isArray(idbSnaps) && idbSnaps.length > vaultSnapshots.length) {
+        vaultSnapshots = idbSnaps;
+    }
+
+    let rawLS = null;
+    try {
+        const txt = localStorage.getItem(STORAGE_KEY);
+        if (txt) rawLS = JSON.parse(txt);
+    } catch {}
+
+    if (!rawLS) {
+        // Eski sürümlerden veya IndexedDB'den otomatik kurtarma
+        const idbState = await VaultIDB.get('activeState');
+        if (idbState) {
+            rawLS = idbState;
+            showToast('🛡️ Verilerin IndexedDB kasasından otomatik kurtarıldı.');
+        }
+    }
+
+    if (rawLS) {
+        if (rawLS.version && rawLS.version !== APP_VERSION) {
+            createVaultSnapshot(`Sürüm Geçişi (${rawLS.version} → ${APP_VERSION})`, rawLS);
+        }
+        appState = normalizeState(rawLS);
+    } else {
+        appState = getDefaultState();
+    }
+
+    // Günlük otomatik kasa yedeği
+    const today = getTodayStr();
+    if (!vaultSnapshots.some(s => s.createdAt.startsWith(today) && s.reason === 'Günlük Otomatik')) {
+        createVaultSnapshot('Günlük Otomatik', appState);
+    }
+
+    // Gece yarısı devri kontrolü
+    if (appState.lastActiveDate !== today) {
+        appState.pillars.spor.completed = false;
+        appState.pillars.dus.completed = false;
+        appState.lastActiveDate = today;
+    }
+
+    persistState();
+    updateVaultHeaderStatus();
+}
+
+/* =====================================================================
+   BÖLÜM 4: DUS & SPOR ÜST YÖNETİCİ KÖPRÜSÜ (GÜN AYRIMLI & TEKİLLEŞTİRMELİ)
+   ===================================================================== */
+function applyBridgePayload(payload) {
+    if (!payload || payload.schema !== 'odakalan-bridge-v1') return false;
+    const source = payload.source === 'dus' ? 'dus' : (payload.source === 'spor' ? 'spor' : null);
+    if (!source) return false;
+
+    const today = getTodayStr();
+    const payloadDate = normalizeDateStr(payload.dateStr || payload.updatedAt, today);
+    const domain = source === 'dus' ? 'DUS' : 'Spor';
+
+    // Yalnızca bugüne ait köprü paketi bugünün özet kartını günceller
+    if (payload.today && payloadDate === today) {
+        if (source === 'dus') {
+            if (payload.today.subject) appState.pillars.dus.subject = String(payload.today.subject);
+            if (payload.today.summary) appState.pillars.dus.summary = String(payload.today.summary);
+            if (payload.today.contextAnchor) appState.pillars.dus.contextAnchor = String(payload.today.contextAnchor);
+            if (payload.today.appUrl) appState.pillars.dus.appUrl = String(payload.today.appUrl);
+            if (typeof payload.today.completed === 'boolean') appState.pillars.dus.completed = payload.today.completed;
+        } else {
+            if (payload.today.summary) appState.pillars.spor.summary = String(payload.today.summary);
+            if (payload.today.contextAnchor) appState.pillars.spor.contextAnchor = String(payload.today.contextAnchor);
+            if (payload.today.appUrl) appState.pillars.spor.appUrl = String(payload.today.appUrl);
+            if (typeof payload.today.completed === 'boolean') appState.pillars.spor.completed = payload.today.completed;
+        }
+    }
+
+    // Görevleri tarih + externalId ile tekilleştirerek işle
+    if (Array.isArray(payload.tasks)) {
+        const incomingKeys = new Set();
+        const dedupedIncoming = [];
+
+        payload.tasks.forEach((rawT, idx) => {
+            const title = String(rawT.title || rawT.name || '').trim();
+            if (!title) return;
+            const dueDate = normalizeDateStr(rawT.dueDate || rawT.date || rawT.scheduledDate || rawT.day, payloadDate);
+            const baseExt = String(rawT.externalId || rawT.id || `${source}-${idx}-${title.toLowerCase().slice(0, 24)}`);
+            const uniqueKey = `${source}::${baseExt}::${dueDate}`;
+            if (incomingKeys.has(uniqueKey)) return;
+            incomingKeys.add(uniqueKey);
+            dedupedIncoming.push({
+                externalId: uniqueKey,
+                bridgeSource: source,
+                title,
+                domain,
+                dueDate,
+                estMinutes: Math.max(5, Number(rawT.estMinutes) || 25),
+                completed: !!rawT.completed,
+                contextAnchor: String(rawT.contextAnchor || ''),
+                steps: Array.isArray(rawT.steps) ? rawT.steps.map(st => typeof st === 'string' ? { text: st, done: false } : { text: String(st.text || ''), done: !!st.done }).filter(st => st.text) : []
+            });
+        });
+
+        // Bu kaynaktan gelen eski tamamlanmamış ve artık planda olmayan hayalet görevleri temizle
+        appState.tasks = appState.tasks.filter(t => {
+            if (t.bridgeSource !== source) return true;
+            if (t.completed) return true;
+            return incomingKeys.has(t.externalId);
+        });
+
+        // Yeni/güncel köprü görevlerini ekle veya güncelle
+        dedupedIncoming.forEach(inc => {
+            const existing = appState.tasks.find(t => t.externalId === inc.externalId);
+            if (existing) {
+                existing.title = inc.title;
+                existing.dueDate = inc.dueDate;
+                existing.estMinutes = inc.estMinutes;
+                existing.completed = existing.completed || inc.completed;
+                if (inc.contextAnchor) existing.contextAnchor = inc.contextAnchor;
+                if (inc.steps.length && !existing.steps.length) existing.steps = inc.steps;
+            } else {
+                appState.tasks.push(Object.assign({ id: 'tb-' + Math.random().toString(36).slice(2, 9) }, inc));
+            }
+        });
+    }
+
+    // Gün sayaçlarını tekilleştirerek işle
+    if (Array.isArray(payload.dayTrackers)) {
+        payload.dayTrackers.forEach(tr => {
+            if (!tr.title || !tr.date) return;
+            const extId = `${source}::${tr.externalId || tr.title}`;
+            const normDate = normalizeDateStr(tr.date, today);
+            const existing = appState.dayTrackers.find(x => x.externalId === extId);
+            if (existing) {
+                existing.title = String(tr.title);
+                existing.type = tr.type === 'countup' ? 'countup' : 'countdown';
+                existing.date = normDate;
+            } else {
+                appState.dayTrackers.push({
+                    id: 'trb-' + Math.random().toString(36).slice(2, 8),
+                    externalId: extId,
+                    title: String(tr.title),
+                    type: tr.type === 'countup' ? 'countup' : 'countdown',
+                    date: normDate,
+                    pinHome: tr.pinHome !== false
+                });
+            }
+        });
+    }
+
+    appState.bridgeMeta.lastSyncAt = new Date().toISOString();
+    appState.bridgeMeta.sources[source] = payload.updatedAt || new Date().toISOString();
+    return true;
+}
+
+async function syncAllBridges(showFeedback = false) {
+    let syncedCount = 0;
+    ['odakalan_bridge_dus', 'odakalan_bridge_spor'].forEach(key => {
+        try {
+            const raw = localStorage.getItem(key);
+            if (raw && applyBridgePayload(JSON.parse(raw))) syncedCount++;
+        } catch {}
+    });
+
+    if (driveAccessToken) {
+        for (const fname of ['odakalan-bridge-dus.json', 'odakalan-bridge-spor.json']) {
+            try {
+                const data = await fetchDriveJsonByName(fname);
+                if (data && applyBridgePayload(data)) syncedCount++;
+            } catch {}
+        }
+    }
+
+    if (syncedCount > 0) {
+        persistState();
+        renderAll();
+        if (showFeedback) showToast(`🔄 ${syncedCount} köprü kaynağı eşitlendi.`);
+    } else if (showFeedback) {
+        showToast('ℹ️ Yeni DUS/Spor köprü verisi bulunamadı (aynı tarayıcı veya Drive yetkilendirmesi gerekir).');
+    }
+}
+
+function handleManualBridgeUpload(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        try {
+            const json = JSON.parse(reader.result);
+            if (applyBridgePayload(json)) {
+                persistState();
+                renderAll();
+                showToast('✅ Köprü JSON verisi günlerine göre işlendi.');
+            } else {
+                showToast('⚠️ Geçerli bir odakalan-bridge-v1 dosyası değil.');
+            }
+        } catch { showToast('⚠️ JSON dosyası okunamadı.'); }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+}
+
+/* =====================================================================
+   BÖLÜM 5: SES MOTORU (NAZİK TİBET ÇANI & ORTAM GÜRÜLTÜSÜ)
+   ===================================================================== */
+function getAudioContext() {
+    if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+}
+
+function playTibetanChime() {
+    if (!appState.chimeEnabled) return;
+    try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [293.66, 587.33, 880].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.14 / (i + 1), now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6 - i * 0.4);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 2.8);
+        });
+    } catch {}
+}
+
+function setAmbientSound(mode) {
+    if (ambientNodes) {
+        try { ambientNodes.src.stop(); ambientNodes.gain.disconnect(); } catch {}
+        ambientNodes = null;
+    }
+    if (mode === 'off') return;
+    try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const bufferSize = ctx.sampleRate * 2;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            if (mode === 'brown') {
+                data[i] = (lastOut + 0.02 * white) / 1.02;
+                lastOut = data[i];
+                data[i] *= 2.4;
+            } else {
+                data[i] = white * 0.25;
+            }
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        src.loop = true;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = mode === 'brown' ? 380 : 1200;
+        const gain = ctx.createGain();
+        gain.gain.value = 0.09;
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start();
+        ambientNodes = { src, gain };
+    } catch {}
+}
+
+/* =====================================================================
+   BÖLÜM 6: ARAYÜZ ÇİZİM FONKSİYONLARI (HOME, AJANDA, ODAK, RİTİM)
+   ===================================================================== */
+function getActiveTask() {
+    let t = appState.tasks.find(x => x.id === appState.activeTaskId && !x.completed);
+    if (!t) {
+        const today = getTodayStr();
+        t = appState.tasks.find(x => !x.completed && x.dueDate === today) || appState.tasks.find(x => !x.completed) || null;
+        if (t) appState.activeTaskId = t.id;
+    }
+    return t;
+}
+
+function updateClockAndHorizon() {
+    const now = new Date();
+    const today = getTodayStr(now);
+    if (appState.lastActiveDate !== today) {
+        appState.lastActiveDate = today;
+        appState.pillars.spor.completed = false;
+        appState.pillars.dus.completed = false;
+        persistState();
+        renderAll();
+    }
+
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const clockEl = document.getElementById('hvClockTime');
+    const dateEl = document.getElementById('hvClockDate');
+    if (clockEl) clockEl.textContent = `${hh}:${mm}`;
+    if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('tr-TR', {
+            weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+    }
+
+    // Gün Ufku: 08:00 (480 dk) - 23:00 (1380 dk)
+    const totalMin = now.getHours() * 60 + now.getMinutes();
+    const pct = Math.max(0, Math.min(100, Math.round(((totalMin - 480) / 900) * 100)));
+    const remH = Math.max(0, ((1380 - totalMin) / 60)).toFixed(1);
+    const fill = document.getElementById('hvHorizonFill');
+    const lbl = document.getElementById('hvHorizonLabel');
+    if (fill) fill.style.width = `${pct}%`;
+    if (lbl) lbl.textContent = totalMin >= 1380 ? 'Dinlenme vakti' : `%${pct} · ~${remH} sa kaldı`;
+}
+
+function renderHomeView() {
+    const today = getTodayStr();
+    const low = appState.lowBattery;
+    document.getElementById('btnLowBattery').classList.toggle('active-flag', low);
+    document.getElementById('hvModeBadge').textContent = low ? '🪫 Sakin Gün (15 dk yeter)' : 'Normal Ritim';
+
+    // Gün Sayaçları (Sabitlenenler)
+    const trList = document.getElementById('hvTrackersList');
+    const pinned = appState.dayTrackers.filter(tr => tr.pinHome).slice(0, 3);
+    trList.innerHTML = pinned.length ? pinned.map(tr => {
+        const diff = diffDays(tr.date, today);
+        const label = tr.type === 'countdown'
+            ? (diff > 0 ? `${diff} gün kaldı` : (diff === 0 ? 'Bugün!' : `${Math.abs(diff)} gün geçti`))
+            : (diff <= 0 ? `${Math.abs(diff)} gün geçti` : `${diff} gün kaldı`);
+        return `<div class="tracker-chip"><span>${tr.type === 'countdown' ? '⏳' : '⏱️'} ${escapeHtml(tr.title)}</span><strong>${label}</strong></div>`;
+    }).join('') : `<div class="muted">Ajanda'dan gün sayacı ekleyebilirsin.</div>`;
+
+    // DUS & Spor Kartları
+    document.getElementById('hvDusSubject').textContent = `DUS · ${appState.pillars.dus.subject}`;
+    document.getElementById('hvDusSummary').textContent = appState.pillars.dus.summary;
+    document.getElementById('hvSporSummary').textContent = appState.pillars.spor.summary;
+    const sporBtn = document.getElementById('hvSporDoneBtn');
+    sporBtn.textContent = appState.pillars.spor.completed ? '✓ Yapıldı' : 'Planlandı';
+    sporBtn.classList.toggle('active-soft', appState.pillars.spor.completed);
+
+    // Yalnızca BUGÜNÜN (dueDate === today) açık işleri
+    const todayTasks = appState.tasks.filter(t => !t.completed && t.dueDate === today);
+    const visibleToday = low ? todayTasks.slice(0, 2) : todayTasks.slice(0, 5);
+    document.getElementById('hvTodayCount').textContent = String(todayTasks.length);
+    const todayWrap = document.getElementById('hvTodayTasks');
+    todayWrap.innerHTML = visibleToday.length ? visibleToday.map(t => `
+        <div class="quiet-item">
+            <div class="quiet-item-left">
+                <button class="check-circle" onclick="toggleTaskDone('${t.id}')" title="Tamamla"></button>
+                <span class="quiet-title" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</span>
+            </div>
+            <button class="mini-pill" onclick="selectFocusTask('${t.id}')">🎯</button>
+        </div>
+    `).join('') : `<div class="muted">Bugün için açık iş yok — sakin bir nefes al.</div>`;
+
+    // Şu Anki Odak Kartı
+    const active = getActiveTask();
+    document.getElementById('hvFocusDomain').textContent = active ? active.domain : 'Genel';
+    document.getElementById('hvFocusTitle').textContent = active ? active.title : 'Bugün için sakin bir iş seçebilirsin';
+    document.getElementById('hvFocusAnchor').textContent = (active && active.contextAnchor) ? active.contextAnchor : 'Kaldığın yeri veya ilk küçük adımı not etmek için tıkla…';
+    document.getElementById('hvStartFocusBtn').textContent = low ? '▶ 10 dk Başla' : '▶ 25 dk Odaklan';
+
+    const microBox = document.getElementById('hvMicroBox');
+    if (active && active.steps && active.steps.length) {
+        const doneCount = active.steps.filter(s => s.done).length;
+        const nextStep = active.steps.find(s => !s.done);
+        microBox.style.display = 'flex';
+        document.getElementById('hvMicroCounter').textContent = `🧭 Adım ${Math.min(doneCount + 1, active.steps.length)}/${active.steps.length}`;
+        document.getElementById('hvMicroText').textContent = nextStep ? nextStep.text : 'Tüm küçük adımlar tamamlandı!';
+    } else {
+        microBox.style.display = 'none';
+    }
+
+    // Günlük Odak İzi Noktaları
+    const minsToday = appState.focusLogs[today] || 0;
+    document.getElementById('hvTraceMinutes').textContent = `${minsToday} dk`;
+    const dotTotal = low ? 2 : 8;
+    const filledDots = Math.min(dotTotal, Math.floor(minsToday / 15));
+    let dotsHtml = '';
+    for (let i = 0; i < dotTotal; i++) {
+        dotsHtml += `<span class="trace-dot ${i < filledDots ? 'filled' : ''}" title="15 dk odak izi"></span>`;
+    }
+    document.getElementById('hvTraceDots').innerHTML = dotsHtml;
+
+    renderHomeCalendar();
+    renderThoughtCloud();
+}
+
+function renderHomeCalendar() {
+    const year = calCursor.getFullYear();
+    const month = calCursor.getMonth();
+    const today = getTodayStr();
+    const monthName = new Date(year, month, 1).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' });
+    document.getElementById('hvCalMonthTitle').textContent = `📅 ${monthName.charAt(0).toUpperCase() + monthName.slice(1)}`;
+
+    const firstDay = new Date(year, month, 1);
+    const startOffset = (firstDay.getDay() + 6) % 7; // Pazartesi = 0
+    const startDate = new Date(year, month, 1 - startOffset);
+
+    let html = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pa'].map(d => `<div class="cal-dow">${d}</div>`).join('');
+    for (let i = 0; i < 42; i++) {
+        const cur = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
+        const curStr = getTodayStr(cur);
+        const isOther = cur.getMonth() !== month;
+        const hasTasks = appState.tasks.some(t => t.dueDate === curStr && !t.completed);
+        const cls = ['cal-cell', isOther ? 'other' : '', curStr === today ? 'today' : '', curStr === calSelectedDate ? 'selected' : ''].join(' ');
+        html += `<button class="${cls}" onclick="selectCalendarDate('${curStr}')">
+            <span>${cur.getDate()}</span>
+            <span class="cal-dots">${hasTasks ? '<span class="cal-dot"></span>' : ''}</span>
+        </button>`;
+    }
+    document.getElementById('hvCalendarGrid').innerHTML = html;
+
+    const detailEl = document.getElementById('hvCalDetail');
+    if (calDetailOpen) {
+        const dayTasks = appState.tasks.filter(t => t.dueDate === calSelectedDate);
+        const calRoutines = appState.routines.filter(r => r.showOnCal);
+        detailEl.style.display = 'flex';
+        detailEl.innerHTML = `
+            <div class="card-head">
+                <strong>${formatShortDateBadge(calSelectedDate)} Detayı</strong>
+                <button class="mini-pill" onclick="calDetailOpen=false; renderHomeCalendar();">Gizle</button>
+            </div>
+            ${dayTasks.length ? dayTasks.map(t => `<div>• ${t.completed ? '✓ ' : ''}${escapeHtml(t.title)} <span class="badge ${t.domain.toLowerCase()}">${t.domain}</span></div>`).join('') : '<div class="muted">Bu güne planlı görev yok.</div>'}
+            ${calRoutines.length ? `<div class="muted">Rutinler: ${calRoutines.map(r => escapeHtml(r.title)).join(' · ')}</div>` : ''}
+        `;
+    } else {
+        detailEl.style.display = 'none';
+    }
+}
+
+function renderThoughtCloud() {
+    const strip = document.getElementById('cloudStrip');
+    strip.classList.toggle('frozen', !!appState.cloudFrozen);
+    document.getElementById('btnFreezeCloud').textContent = appState.cloudFrozen ? '▶ Süzül' : '⏸ Sakinleştir';
+
+    const wrap = document.getElementById('cloudBubbles');
+    const items = appState.thoughts.slice(0, 5);
+    const extra = appState.thoughts.length - items.length;
+    if (!items.length) {
+        wrap.innerHTML = `<span class="muted">Zihnin sakin — aklına gelenleri "N" tuşuyla buraya bırakabilirsin.</span>`;
+        return;
+    }
+    wrap.innerHTML = items.map(th => `
+        <button class="thought-bubble" onclick="openThoughtActionModal('${th.id}')" title="${escapeHtml(th.text)}">💭 ${escapeHtml(th.text)}</button>
+    `).join('') + (extra > 0 ? `<button class="mini-pill" onclick="switchView('agenda')">+${extra} düşünce</button>` : '');
+}
+
+function renderAgendaView() {
+    const today = getTodayStr();
+    const monday = getMondayOfWeek(today);
+    const dayNames = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+
+    // 7 Günlük Haftalık Pano
+    let weekHtml = '';
+    for (let i = 0; i < 7; i++) {
+        const dStr = addDaysStr(monday, i);
+        const isToday = dStr === today;
+        const dayTasks = appState.tasks.filter(t => t.dueDate === dStr);
+        const visible = dayTasks.slice(0, 5);
+        const overflow = dayTasks.length - visible.length;
+        const hasDus = dayTasks.some(t => t.domain === 'DUS');
+        const hasSpor = dayTasks.some(t => t.domain === 'Spor');
+
+        weekHtml += `<div class="week-col ${isToday ? 'is-today' : ''}">
+            <div class="week-day-head">
+                <span>${dayNames[i]} · ${dStr.slice(8, 10)}.${dStr.slice(5, 7)}</span>
+                ${isToday ? '<span class="badge gold">BUGÜN</span>' : ''}
+            </div>
+            ${isToday && !hasDus ? `<div class="week-item"><span class="badge dus">DUS</span> ${escapeHtml(appState.pillars.dus.subject)}</div>` : ''}
+            ${isToday && !hasSpor ? `<div class="week-item"><span class="badge spor">Spor</span> ${escapeHtml(appState.pillars.spor.summary)}</div>` : ''}
+            ${visible.map(t => `<div class="week-item ${t.completed ? 'done' : ''}"><span class="badge ${t.domain.toLowerCase()}" style="padding:1px 6px; font-size:0.65rem;">${t.domain}</span> ${escapeHtml(t.title)}</div>`).join('')}
+            ${overflow > 0 ? `<div class="muted" style="font-size:0.72rem;">+${overflow} görev daha</div>` : ''}
+        </div>`;
+    }
+    document.getElementById('agendaWeekGrid').innerHTML = weekHtml;
+
+    // Filtre buton durumları
+    document.querySelectorAll('#agendaDateFilters .mini-pill').forEach(b => b.classList.toggle('active-soft', b.dataset.df === agendaDateFilter));
+    document.querySelectorAll('#agendaDomainFilters .mini-pill').forEach(b => b.classList.toggle('active-soft', b.dataset.dom === agendaDomainFilter));
+
+    // Görev Filtreleme (Kesin gün ayrımı)
+    const filtered = appState.tasks.filter(t => {
+        if (agendaDomainFilter !== 'Tümü' && t.domain !== agendaDomainFilter) return false;
+        if (agendaDateFilter === 'archive') return t.completed;
+        if (t.completed) return false;
+        if (agendaDateFilter === 'today') return t.dueDate === today;
+        if (agendaDateFilter === 'overdue') return t.dueDate < today;
+        if (agendaDateFilter === 'upcoming') return t.dueDate > today;
+        return true; // 'all' -> tüm aktif görevler
+    }).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+
+    const listEl = document.getElementById('agendaTaskList');
+    listEl.innerHTML = filtered.length ? filtered.map(t => {
+        const doneSteps = (t.steps || []).filter(s => s.done).length;
+        const totalSteps = (t.steps || []).length;
+        return `<div class="task-card ${t.completed ? 'done' : ''}">
+            <div class="card-head">
+                <div class="row-wrap" style="flex:1;">
+                    <button class="check-circle ${t.completed ? 'done' : ''}" onclick="toggleTaskDone('${t.id}')">${t.completed ? '✓' : ''}</button>
+                    <strong style="word-break:break-word;">${escapeHtml(t.title)}</strong>
+                </div>
+                <div class="row-wrap">
+                    <span class="badge ${t.domain.toLowerCase()}">${t.domain}</span>
+                    <span class="badge">${formatShortDateBadge(t.dueDate)}</span>
+                    <span class="badge">${t.estMinutes} dk</span>
+                </div>
+            </div>
+            ${t.contextAnchor ? `<div class="muted">⚓ ${escapeHtml(t.contextAnchor)}</div>` : ''}
+            ${totalSteps ? `<div style="display:flex; flex-direction:column; gap:3px;">
+                <div class="muted" style="font-size:0.72rem;">Adımlar: ${doneSteps}/${totalSteps}</div>
+                ${t.steps.map((st, idx) => `<label class="step-row ${st.done ? 'done' : ''}"><input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleTaskStep('${t.id}', ${idx})"><span>${escapeHtml(st.text)}</span></label>`).join('')}
+            </div>` : ''}
+            <div class="row-wrap">
+                ${!t.completed ? `<button class="mini-pill active-soft" onclick="selectFocusTask('${t.id}', true)">🎯 Odaklan</button>` : ''}
+                ${!t.completed ? `<button class="mini-pill" onclick="breakdownTaskById('${t.id}')">✨ Adımlara Böl</button>` : ''}
+                ${!t.completed ? `<button class="mini-pill" onclick="deferTaskToTomorrow('${t.id}')">➡️ Yarına Aktar</button>` : ''}
+                <button class="mini-pill" onclick="deleteTask('${t.id}')">🗑️ Sil</button>
+            </div>
+        </div>`;
+    }).join('') : `<div class="muted">Bu filtrede görev yok.</div>`;
+
+    // Gün Sayaçları
+    document.getElementById('agendaTrackersList').innerHTML = appState.dayTrackers.map(tr => {
+        const d = diffDays(tr.date, today);
+        const val = tr.type === 'countdown'
+            ? (d > 0 ? `${d} gün kaldı` : (d === 0 ? 'Bugün!' : `${Math.abs(d)} gün geçti`))
+            : (d <= 0 ? `${Math.abs(d)} gün geçti` : `${d} gün kaldı`);
+        return `<div class="tracker-chip">
+            <div><strong>${escapeHtml(tr.title)}</strong><div class="muted" style="font-size:0.7rem;">${tr.date} · ${val}</div></div>
+            <div class="row-wrap">
+                <button class="mini-pill ${tr.pinHome ? 'active-soft' : ''}" onclick="togglePinTracker('${tr.id}')" title="Oda Ekranına Sabitle">📌</button>
+                <button class="mini-pill" onclick="deleteTracker('${tr.id}')">✕</button>
+            </div>
+        </div>`;
+    }).join('');
+
+    // Rutinler
+    document.getElementById('agendaRoutineList').innerHTML = appState.routines.map(r => {
+        const doneToday = !!r.history?.[today];
+        return `<div class="quiet-item">
+            <div class="quiet-item-left">
+                <button class="check-circle ${doneToday ? 'done' : ''}" onclick="toggleRoutineToday('${r.id}')">${doneToday ? '✓' : ''}</button>
+                <span class="quiet-title">${escapeHtml(r.title)}</span>
+            </div>
+            <div class="row-wrap">
+                <button class="mini-pill ${r.showOnCal ? 'active-soft' : ''}" onclick="toggleRoutineCal('${r.id}')" title="Takvimde göster/gizle">📅</button>
+                <button class="mini-pill" onclick="deleteRoutine('${r.id}')">✕</button>
+            </div>
+        </div>`;
+    }).join('');
+
+    // Düşünce Havuzu
+    document.getElementById('agendaThoughtList').innerHTML = appState.thoughts.length ? appState.thoughts.map(th => `
+        <div class="quiet-item">
+            <span class="quiet-title" title="${escapeHtml(th.text)}">💭 ${escapeHtml(th.text)}</span>
+            <button class="mini-pill" onclick="openThoughtActionModal('${th.id}')">İşlem</button>
+        </div>
+    `).join('') : `<div class="muted">Düşünce havuzu boş.</div>`;
+}
+
+function renderFocusView() {
+    const active = getActiveTask();
+    document.getElementById('btnChimeToggle').textContent = appState.chimeEnabled ? '🔔 Çan Açık' : '🔕 Çan Kapalı';
+    document.getElementById('fcDomain').textContent = active ? active.domain : 'Genel';
+    document.getElementById('fcTitle').textContent = active ? active.title : 'Odaklanmak için aşağıdan bir iş seç';
+    document.getElementById('fcAnchorDisplay').textContent = (active && active.contextAnchor) ? `⚓ ${active.contextAnchor}` : '⚓ Başlangıç / dönüş çapası eklemek için tıkla';
+
+    const extBtn = document.getElementById('fcExternalBtn');
+    if (active && (active.domain === 'DUS' || active.domain === 'Spor')) {
+        extBtn.style.display = 'inline-flex';
+        extBtn.textContent = `${active.domain} Aç ↗`;
+    } else {
+        extBtn.style.display = 'none';
+    }
+
+    const mm = String(Math.floor(focusRemainingSec / 60)).padStart(2, '0');
+    const ss = String(focusRemainingSec % 60).padStart(2, '0');
+    document.getElementById('fcTimerDisplay').textContent = `${mm}:${ss}`;
+    document.getElementById('fcToggleBtn').textContent = focusTimerInterval ? '⏸ Duraklat' : '▶ Başlat';
+
+    // Mikro adımlar
+    const stepText = document.getElementById('fcCurrentStepText');
+    const stepCounter = document.getElementById('fcStepCounter');
+    const allStepsEl = document.getElementById('fcAllStepsList');
+    const compBtn = document.getElementById('fcCompleteStepBtn');
+    if (active && active.steps && active.steps.length) {
+        const doneCount = active.steps.filter(s => s.done).length;
+        const nextStep = active.steps.find(s => !s.done);
+        stepCounter.textContent = `🧭 Mikro Adım (${doneCount}/${active.steps.length})`;
+        stepText.textContent = nextStep ? nextStep.text : '🎉 Tüm adımlar tamamlandı!';
+        compBtn.style.display = nextStep ? 'inline-flex' : 'none';
+        allStepsEl.innerHTML = active.steps.map((st, idx) => `
+            <label class="step-row ${st.done ? 'done' : ''}"><input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleTaskStep('${active.id}', ${idx})"><span>${escapeHtml(st.text)}</span></label>
+        `).join('');
+    } else {
+        stepCounter.textContent = '🧭 Mikro Adım Rehberi';
+        stepText.textContent = 'Bu işi küçük parçalara bölmek için "✨ Adımlara Böl"e tıklayabilirsin.';
+        compBtn.style.display = 'none';
+        allStepsEl.innerHTML = '';
+    }
+
+    // Sıradaki işler
+    const openTasks = appState.tasks.filter(t => !t.completed).slice(0, 6);
+    document.getElementById('fcQueueList').innerHTML = openTasks.length ? openTasks.map(t => `
+        <div class="quiet-item">
+            <div class="quiet-item-left">
+                <span class="badge ${t.domain.toLowerCase()}">${t.domain}</span>
+                <span class="quiet-title">${escapeHtml(t.title)}</span>
+            </div>
+            <button class="mini-pill ${active && active.id === t.id ? 'active-soft' : ''}" onclick="selectFocusTask('${t.id}')">${active && active.id === t.id ? 'Aktif' : 'Seç'}</button>
+        </div>
+    `).join('') : `<div class="muted">Açık görev kalmadı.</div>`;
+}
+
+function renderRhythmView() {
+    const today = getTodayStr();
+    let totalWeek = 0;
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+        const dStr = addDaysStr(today, -i);
+        const mins = appState.focusLogs[dStr] || 0;
+        totalWeek += mins;
+        days.push({ label: dStr.slice(8, 10) + '.' + dStr.slice(5, 7), mins });
+    }
+    const maxMin = Math.max(60, ...days.map(d => d.mins));
+    document.getElementById('rhythmWeekTotal').textContent = `${totalWeek} dk`;
+    document.getElementById('rhythmBarChart').innerHTML = days.map(d => `
+        <div class="bar-col">
+            <div class="bar-lbl">${d.mins ? d.mins + 'd' : ''}</div>
+            <div class="bar-track"><div class="bar-fill" style="height:${Math.round((d.mins / maxMin) * 100)}%"></div></div>
+            <div class="bar-lbl">${d.label}</div>
+        </div>
+    `).join('');
+
+    // Form alanları
+    document.getElementById('cfgDusSubject').value = appState.pillars.dus.subject || '';
+    document.getElementById('cfgDusSummary').value = appState.pillars.dus.summary || '';
+    document.getElementById('cfgDusUrl').value = appState.pillars.dus.appUrl || '';
+    document.getElementById('cfgSporSummary').value = appState.pillars.spor.summary || '';
+    document.getElementById('cfgSporUrl').value = appState.pillars.spor.appUrl || '';
+    document.getElementById('cfgDriveClientId').value = appState.integrations.driveClientId || '';
+    document.getElementById('cfgGeminiKey').value = appState.integrations.geminiKey || '';
+
+    const lastSync = appState.bridgeMeta?.lastSyncAt ? new Date(appState.bridgeMeta.lastSyncAt).toLocaleString('tr-TR') : 'Henüz yapılmadı';
+    document.getElementById('bridgeStatusText').textContent = `Son köprü eşitlemesi: ${lastSync}`;
+
+    // Kasa yedek listesi
+    const snapEl = document.getElementById('vaultSnapshotsList');
+    snapEl.innerHTML = vaultSnapshots.length ? vaultSnapshots.map(sn => `
+        <div class="quiet-item">
+            <div>
+                <strong>${escapeHtml(sn.reason)}</strong>
+                <div class="muted" style="font-size:0.7rem;">${new Date(sn.createdAt).toLocaleString('tr-TR')} · v${escapeHtml(sn.version)}</div>
+            </div>
+            <button class="mini-pill" onclick="restoreVaultSnapshot('${sn.id}')">↺ Geri Yükle</button>
+        </div>
+    `).join('') : `<div class="muted">Henüz kasa yedeği yok.</div>`;
+}
+
+function renderAll() {
+    applyAppearance();
+    updateClockAndHorizon();
+    renderHomeView();
+    renderAgendaView();
+    renderFocusView();
+    renderRhythmView();
+}
+
+/* =====================================================================
+   BÖLÜM 7: ETKİLEŞİMLER, SİHİRBAZ, ODAK SAYACI VE KASA İŞLEMLERİ
+   ===================================================================== */
+function switchView(view) {
+    currentView = view;
+    document.body.classList.toggle('view-home', view === 'home');
+    document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
+    document.getElementById('view-' + view)?.classList.add('active');
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
+    renderAll();
+}
+
+function toggleLowBattery() {
+    appState.lowBattery = !appState.lowBattery;
+    persistState();
+    renderAll();
+    showToast(appState.lowBattery ? '🪫 Sakin Gün modu açıldı: Bugün 15 dk yeter.' : '🔋 Normal ritme dönüldü.');
+}
+
+async function toggleWakeLock() {
+    const btn = document.getElementById('btnWakeLock');
+    if (wakeLockSentinel) {
+        await wakeLockSentinel.release();
+        wakeLockSentinel = null;
+        btn.classList.remove('active-flag');
+        showToast('Ekran uykusu normale döndü.');
+        return;
+    }
+    try {
+        if ('wakeLock' in navigator) {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+            btn.classList.add('active-flag');
+            showToast('☀️ Ekran açık tutma aktif.');
+        } else {
+            showToast('Bu tarayıcı WakeLock desteklemiyor.');
+        }
+    } catch { showToast('Ekran açık tutma başlatılamadı.'); }
+}
+
+function toggleFreezeCloud() {
+    appState.cloudFrozen = !appState.cloudFrozen;
+    persistState();
+    renderThoughtCloud();
+}
+
+function toggleChime() {
+    appState.chimeEnabled = !appState.chimeEnabled;
+    persistState();
+    renderFocusView();
+    if (appState.chimeEnabled) playTibetanChime();
+}
+
+function toggleSporDone() {
+    appState.pillars.spor.completed = !appState.pillars.spor.completed;
+    const today = getTodayStr();
+    const sporTask = appState.tasks.find(t => t.domain === 'Spor' && t.dueDate === today);
+    if (sporTask) sporTask.completed = appState.pillars.spor.completed;
+    if (appState.pillars.spor.completed) {
+        appState.focusLogs[today] = (appState.focusLogs[today] || 0) + 30;
+        const tr = appState.dayTrackers.find(x => x.type === 'countup' && x.title.toLowerCase().includes('antrenman'));
+        if (tr) tr.date = today;
+    }
+    persistState();
+    renderAll();
+}
+
+function startPillarFocus(pillar) {
+    const today = getTodayStr();
+    const domain = pillar === 'dus' ? 'DUS' : 'Spor';
+    let task = appState.tasks.find(t => !t.completed && t.domain === domain && t.dueDate === today);
+    if (!task) {
+        task = {
+            id: 'tp-' + Date.now(),
+            title: pillar === 'dus' ? `${appState.pillars.dus.subject}: ${appState.pillars.dus.summary}` : appState.pillars.spor.summary,
+            domain,
+            dueDate: today,
+            estMinutes: 25,
+            completed: false,
+            contextAnchor: appState.pillars[pillar].contextAnchor || '',
+            steps: []
+        };
+        appState.tasks.unshift(task);
+    }
+    selectFocusTask(task.id, true);
+}
+
+function openExternalPillar(pillar) {
+    const url = appState.pillars[pillar]?.appUrl?.trim();
+    if (!url) {
+        showToast('Önce Ritim & Kasa sekmesinden uygulama bağlantısını ekleyebilirsin.');
+        switchView('rhythm');
+        return;
+    }
+    window.open(url, '_blank', 'noopener');
+    showToast(`⚓ ${pillar.toUpperCase()} sekmesi açıldı. Dönünce kaldığın yeri not edebilirsin.`);
+}
+
+function openActiveExternalApp() {
+    const active = getActiveTask();
+    if (!active) return;
+    if (active.domain === 'DUS') openExternalPillar('dus');
+    if (active.domain === 'Spor') openExternalPillar('spor');
+}
+
+function selectFocusTask(id, jumpToFocus = false) {
+    appState.activeTaskId = id;
+    persistState();
+    if (jumpToFocus) switchView('focus');
+    else renderAll();
+}
+
+function quickStartFocus(mins) {
+    setFocusDuration(mins);
+    switchView('focus');
+    if (!focusTimerInterval) toggleFocusTimer();
+}
+
+function setFocusDuration(mins) {
+    clearInterval(focusTimerInterval);
+    focusTimerInterval = null;
+    focusDurationMin = mins;
+    focusRemainingSec = mins * 60;
+    renderFocusView();
+}
+
+function toggleFocusTimer() {
+    if (focusTimerInterval) {
+        clearInterval(focusTimerInterval);
+        focusTimerInterval = null;
+        renderFocusView();
+        return;
+    }
+    focusTimerInterval = setInterval(() => {
+        focusRemainingSec--;
+        if (focusRemainingSec <= 0) {
+            clearInterval(focusTimerInterval);
+            focusTimerInterval = null;
+            focusRemainingSec = 0;
+            playTibetanChime();
+            const today = getTodayStr();
+            appState.focusLogs[today] = (appState.focusLogs[today] || 0) + focusDurationMin;
+            persistState();
+            showToast(`🔔 ${focusDurationMin} dk odak bloğu tamamlandı!`);
+            renderAll();
+        } else {
+            renderFocusView();
+        }
+    }, 1000);
+    renderFocusView();
+}
+
+function resetFocusTimer() {
+    clearInterval(focusTimerInterval);
+    focusTimerInterval = null;
+    focusRemainingSec = focusDurationMin * 60;
+    renderFocusView();
+}
+
+function finishFocusNow() {
+    const elapsedMin = Math.max(5, Math.round((focusDurationMin * 60 - focusRemainingSec) / 60) || focusDurationMin);
+    clearInterval(focusTimerInterval);
+    focusTimerInterval = null;
+    const today = getTodayStr();
+    appState.focusLogs[today] = (appState.focusLogs[today] || 0) + elapsedMin;
+    focusRemainingSec = focusDurationMin * 60;
+    playTibetanChime();
+    persistState();
+    renderAll();
+    showToast(`✨ ${elapsedMin} dk odak izine eklendi.`);
+}
+
+/* Görev, Adım, Rutin, Sayaç ve Takvim İşlemleri */
+function handleQuickTaskSubmit(e) {
+    e.preventDefault();
+    const title = document.getElementById('qtTitle').value.trim();
+    if (!title) return;
+    const newTask = {
+        id: 't-' + Date.now(),
+        title,
+        domain: document.getElementById('qtDomain').value,
+        dueDate: document.getElementById('qtDate').value || getTodayStr(),
+        estMinutes: Math.max(5, Number(document.getElementById('qtMinutes').value) || 25),
+        completed: false,
+        contextAnchor: document.getElementById('qtAnchor').value.trim(),
+        steps: []
+    };
+    appState.tasks.unshift(newTask);
+    document.getElementById('qtTitle').value = '';
+    document.getElementById('qtAnchor').value = '';
+    persistState();
+    renderAll();
+    showToast('✅ Görev eklendi.');
+}
+
+function toggleTaskDone(id) {
+    const t = appState.tasks.find(x => x.id === id);
+    if (!t) return;
+    t.completed = !t.completed;
+    if (t.completed && t.domain === 'Spor' && t.dueDate === getTodayStr()) appState.pillars.spor.completed = true;
+    persistState();
+    renderAll();
+}
+
+function toggleTaskStep(taskId, stepIdx) {
+    const t = appState.tasks.find(x => x.id === taskId);
+    if (!t || !t.steps?.[stepIdx]) return;
+    t.steps[stepIdx].done = !t.steps[stepIdx].done;
+    persistState();
+    renderAll();
+}
+
+function completeNextMicroStep() {
+    const active = getActiveTask();
+    if (!active || !active.steps?.length) return;
+    const next = active.steps.find(s => !s.done);
+    if (next) {
+        next.done = true;
+        playTibetanChime();
+        persistState();
+        renderAll();
+    }
+}
+
+function deferTaskToTomorrow(id) {
+    const t = appState.tasks.find(x => x.id === id);
+    if (!t) return;
+    t.dueDate = addDaysStr(getTodayStr(), 1);
+    persistState();
+    renderAll();
+    showToast('➡️ Görev yargısızca yarına aktarıldı.');
+}
+
+function deleteTask(id) {
+    appState.tasks = appState.tasks.filter(x => x.id !== id);
+    persistState();
+    renderAll();
+}
+
+function getLocalMicroSteps(title, domain) {
+    if (domain === 'DUS') {
+        return [
+            `"${title}" için kaynak/notu aç ve başlıkları 2 dk tara`,
+            'En kritik 3 kavramı veya tabloyu gözden geçir',
+            '10 dakikalık mini soru/tekrar bloğu yap',
+            'Kaldığın yeri 4 kelimelik dönüş çapasına yaz'
+        ];
+    }
+    if (domain === 'Spor') {
+        return [
+            'Spor kıyafetini ve suyunu hazırla',
+            '5 dakika hafif eklem ısınması yap',
+            'Ana antrenman bloğunu kendi temponda tamamla',
+            '5 dakika sakin esneme ile bitir'
+        ];
+    }
+    return [
+        `"${title}" için gerekli tek sekme/belgeyi aç`,
+        'Sadece ilk 2 dakikalık en kolay parçayı başlat',
+        '15 dakika kesintisiz ana adımı ilerlet',
+        'Bitirince bir sonraki adımı not edip kapat'
+    ];
+}
+
+async function generateMicroStepsSmart(title, domain) {
+    const key = appState.integrations.geminiKey?.trim();
+    if (key) {
+        try {
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: `DEHB dostu, yargısız ve hemen başlanabilir 4 kısa Türkçe mikro adım yaz. Sadece her satıra bir adım gelecek şekilde düz liste ver. Alan: ${domain}. Görev: ${title}` }] }]
+                })
+            });
+            const data = await resp.json();
+            const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const lines = txt.split('\n').map(l => l.replace(/^[\d\-*•.)\s]+/, '').trim()).filter(Boolean).slice(0, 5);
+            if (lines.length >= 2) return lines;
+        } catch {}
+    }
+    return getLocalMicroSteps(title, domain);
+}
+
+async function breakdownTaskById(id) {
+    const t = appState.tasks.find(x => x.id === id);
+    if (!t) return;
+    const steps = await generateMicroStepsSmart(t.title, t.domain);
+    t.steps = steps.map(text => ({ text, done: false }));
+    persistState();
+    renderAll();
+    showToast('✨ Görev küçük mikro adımlara bölündü.');
+}
+
+async function breakdownActiveTask() {
+    const active = getActiveTask();
+    if (active) await breakdownTaskById(active.id);
+}
+
+function setAgendaDateFilter(f) { agendaDateFilter = f; renderAgendaView(); }
+function setAgendaDomainFilter(d) { agendaDomainFilter = d; renderAgendaView(); }
+
+function handleAddTracker(e) {
+    e.preventDefault();
+    const title = document.getElementById('trTitle').value.trim();
+    const date = document.getElementById('trDate').value;
+    if (!title || !date) return;
+    appState.dayTrackers.push({
+        id: 'tr-' + Date.now(),
+        title,
+        type: document.getElementById('trType').value,
+        date,
+        pinHome: true
+    });
+    document.getElementById('trTitle').value = '';
+    persistState();
+    renderAll();
+}
+
+function togglePinTracker(id) {
+    const tr = appState.dayTrackers.find(x => x.id === id);
+    if (!tr) return;
+    tr.pinHome = !tr.pinHome;
+    persistState();
+    renderAll();
+}
+
+function deleteTracker(id) {
+    appState.dayTrackers = appState.dayTrackers.filter(x => x.id !== id);
+    persistState();
+    renderAll();
+}
+
+function handleAddRoutine(e) {
+    e.preventDefault();
+    const title = document.getElementById('rtTitle').value.trim();
+    if (!title) return;
+    appState.routines.push({
+        id: 'r-' + Date.now(),
+        title,
+        domain: document.getElementById('rtDomain').value,
+        showOnCal: true,
+        history: {}
+    });
+    document.getElementById('rtTitle').value = '';
+    persistState();
+    renderAll();
+}
+
+function toggleRoutineToday(id) {
+    const r = appState.routines.find(x => x.id === id);
+    if (!r) return;
+    const today = getTodayStr();
+    r.history = r.history || {};
+    r.history[today] = !r.history[today];
+    persistState();
+    renderAll();
+}
+
+function toggleRoutineCal(id) {
+    const r = appState.routines.find(x => x.id === id);
+    if (!r) return;
+    r.showOnCal = !r.showOnCal;
+    persistState();
+    renderAll();
+}
+
+function deleteRoutine(id) {
+    appState.routines = appState.routines.filter(x => x.id !== id);
+    persistState();
+    renderAll();
+}
+
+function shiftCalendarMonth(delta) {
+    calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + delta, 1);
+    renderHomeCalendar();
+}
+
+function jumpCalendarToday() {
+    calCursor = new Date();
+    calSelectedDate = getTodayStr();
+    calDetailOpen = true;
+    renderHomeCalendar();
+}
+
+function selectCalendarDate(dateStr) {
+    if (calSelectedDate === dateStr) calDetailOpen = !calDetailOpen;
+    else { calSelectedDate = dateStr; calDetailOpen = true; }
+    renderHomeCalendar();
+}
+
+/* =====================================================================
+   BÖLÜM 8: MODALLAR, GÖRÜNÜM STÜDYOSU VE SİHİRBAZ
+   ===================================================================== */
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function openAppearanceModal() {
+    const prefs = appState.display;
+    const grid = document.getElementById('themePresetGrid');
+    grid.innerHTML = THEME_PRESETS.map(p => `
+        <button class="theme-card ${!prefs.customColors.enabled && prefs.theme === p.id ? 'active' : ''}" onclick="selectThemePreset('${p.id}')">
+            <div class="theme-swatches">${p.colors.map(c => `<span class="theme-dot" style="background:${c}"></span>`).join('')}</div>
+            <strong style="font-size:0.78rem;">${p.name}</strong>
+        </button>
+    `).join('');
+
+    ['paper', 'surface', 'navy', 'gold'].forEach(ch => {
+        const val = normalizeHex(prefs.customColors[ch]) || '#1e293b';
+        document.getElementById('cp-' + ch).value = val;
+        document.getElementById('hex-' + ch).value = val.toUpperCase();
+    });
+
+    document.getElementById('cfgLayout').value = prefs.layout || 'standard';
+    document.getElementById('cfgClockFont').value = prefs.clockFont || 'sans';
+    document.getElementById('cfgScale').value = String(prefs.scale || 1);
+    document.getElementById('cfgSurfaceStyle').value = prefs.surfaceStyle || 'clean';
+    document.getElementById('cfgReducedMotion').checked = !!prefs.reducedMotion;
+    document.getElementById('cfgAutoNight').checked = !!prefs.autoNight;
+
+    document.getElementById('appearanceModal').classList.add('open');
+}
+
+function selectThemePreset(id) {
+    appState.display.theme = id;
+    appState.display.customColors.enabled = false;
+    persistState();
+    applyAppearance();
+    openAppearanceModal();
+}
+
+function updateCustomColorChannel(channel, rawHex) {
+    const hex = normalizeHex(rawHex);
+    if (!hex) return;
+    appState.display.customColors.enabled = true;
+    appState.display.customColors[channel] = hex;
+    document.getElementById('cp-' + channel).value = hex;
+    document.getElementById('hex-' + channel).value = hex.toUpperCase();
+    document.querySelectorAll('#themePresetGrid .theme-card').forEach(c => c.classList.remove('active'));
+    persistState();
+    applyAppearance();
+}
+
+function handleHexInput(channel, val) {
+    const hex = normalizeHex(val);
+    if (hex) updateCustomColorChannel(channel, hex);
+}
+
+function applyDarkPaperLightCardPreset() {
+    appState.display.customColors = {
+        enabled: true,
+        paper: '#121c27',
+        surface: '#faf9f6',
+        navy: '#1e293b',
+        gold: '#d97706'
+    };
+    persistState();
+    applyAppearance();
+    openAppearanceModal();
+    showToast('🌓 Koyu Zemin · Açık Blok modu uygulandı.');
+}
+
+function resetCustomColors() {
+    appState.display.customColors.enabled = false;
+    persistState();
+    applyAppearance();
+    openAppearanceModal();
+    showToast('↺ Hazır temaya dönüldü.');
+}
+
+function updateDisplayPref(key, val) {
+    appState.display[key] = key === 'scale' ? Number(val) : val;
+    persistState();
+    applyAppearance();
+}
+
+/* 3 Adımlı Sihirbaz */
+function openWizardModal(prefillTitle = '', sourceThoughtId = null) {
+    wizardSourceThoughtId = sourceThoughtId;
+    document.getElementById('wizTitle').value = prefillTitle;
+    document.getElementById('wizDate').value = getTodayStr();
+    document.getElementById('wizAnchor').value = '';
+    document.getElementById('wizStepsText').value = '';
+    goWizardStep(1);
+    document.getElementById('wizardModal').classList.add('open');
+}
+
+function goWizardStep(step) {
+    [1, 2, 3].forEach(i => {
+        document.getElementById('wizPane' + i).style.display = i === step ? 'flex' : 'none';
+        document.getElementById('wizStepBadge' + i).classList.toggle('accent', i === step);
+    });
+    if (step === 3 && !document.getElementById('wizStepsText').value.trim()) {
+        generateWizardMicroSteps();
+    }
+}
+
+function setWizAnchor(txt) { document.getElementById('wizAnchor').value = txt; }
+
+async function generateWizardMicroSteps() {
+    const title = document.getElementById('wizTitle').value.trim() || 'Odak görevi';
+    const domain = document.getElementById('wizDomain').value;
+    const steps = await generateMicroStepsSmart(title, domain);
+    document.getElementById('wizStepsText').value = steps.join('\n');
+}
+
+function saveWizardTask() {
+    const title = document.getElementById('wizTitle').value.trim();
+    if (!title) { showToast('Lütfen bir görev başlığı yaz.'); goWizardStep(1); return; }
+    const steps = document.getElementById('wizStepsText').value.split('\n').map(s => s.trim()).filter(Boolean).map(text => ({ text, done: false }));
+    const task = {
+        id: 'tw-' + Date.now(),
+        title,
+        domain: document.getElementById('wizDomain').value,
+        dueDate: document.getElementById('wizDate').value || getTodayStr(),
+        estMinutes: Math.max(5, Number(document.getElementById('wizMinutes').value) || 25),
+        completed: false,
+        contextAnchor: document.getElementById('wizAnchor').value.trim(),
+        steps
+    };
+    appState.tasks.unshift(task);
+    appState.activeTaskId = task.id;
+    if (wizardSourceThoughtId) {
+        appState.thoughts = appState.thoughts.filter(th => th.id !== wizardSourceThoughtId);
+        wizardSourceThoughtId = null;
+    }
+    persistState();
+    closeModal('wizardModal');
+    renderAll();
+    showToast('🧭 Görev adımlarıyla birlikte eklendi.');
+}
+
+/* Hızlı Düşünce & Çapa Diyalogları */
+function openQuickThoughtModal() {
+    document.getElementById('qdTitle').textContent = '☁️ Buluta Düşünce Bırak';
+    document.getElementById('qdBody').innerHTML = `
+        <input class="input" id="qdThoughtInput" placeholder="Aklına geleni tek cümlede park et…">
+        <div class="row-wrap" style="justify-content:flex-end;">
+            <button class="btn primary" onclick="saveQuickThought()">Buluta Bırak</button>
+        </div>
+    `;
+    document.getElementById('quickDialogModal').classList.add('open');
+    setTimeout(() => document.getElementById('qdThoughtInput')?.focus(), 40);
+}
+
+function saveQuickThought() {
+    const txt = document.getElementById('qdThoughtInput')?.value.trim();
+    if (!txt) return;
+    appState.thoughts.unshift({ id: 'th-' + Date.now(), text: txt, createdAt: new Date().toISOString() });
+    persistState();
+    closeModal('quickDialogModal');
+    renderAll();
+    showToast('☁️ Düşünce buluta park edildi.');
+}
+
+function handleFocusThoughtSubmit(e) {
+    e.preventDefault();
+    const inp = document.getElementById('fcThoughtInput');
+    const txt = inp.value.trim();
+    if (!txt) return;
+    appState.thoughts.unshift({ id: 'th-' + Date.now(), text: txt, createdAt: new Date().toISOString() });
+    inp.value = '';
+    persistState();
+    renderThoughtCloud();
+    showToast('☁️ Odak bozulmadan buluta park edildi.');
+}
+
+function openThoughtActionModal(id) {
+    const th = appState.thoughts.find(x => x.id === id);
+    if (!th) return;
+    document.getElementById('qdTitle').textContent = '💭 Düşünceyi Değerlendir';
+    document.getElementById('qdBody').innerHTML = `
+        <div style="font-weight:700;">${escapeHtml(th.text)}</div>
+        <div class="row-wrap">
+            <button class="btn primary" onclick="closeModal('quickDialogModal'); openWizardModal('${escapeHtml(th.text).replace(/'/g, "\\'")}', '${th.id}')">🧭 Sihirbazla Görev Yap</button>
+            <button class="btn" onclick="convertThoughtQuick('${th.id}')">📌 Bugüne Ekle</button>
+            <button class="btn danger" onclick="deleteThought('${th.id}')">🍃 Serbest Bırak</button>
+        </div>
+    `;
+    document.getElementById('quickDialogModal').classList.add('open');
+}
+
+function convertThoughtQuick(id) {
+    const th = appState.thoughts.find(x => x.id === id);
+    if (!th) return;
+    appState.tasks.unshift({
+        id: 't-' + Date.now(),
+        title: th.text,
+        domain: 'Genel',
+        dueDate: getTodayStr(),
+        estMinutes: 20,
+        completed: false,
+        contextAnchor: '',
+        steps: []
+    });
+    appState.thoughts = appState.thoughts.filter(x => x.id !== id);
+    persistState();
+    closeModal('quickDialogModal');
+    renderAll();
+}
+
+function deleteThought(id) {
+    appState.thoughts = appState.thoughts.filter(x => x.id !== id);
+    persistState();
+    closeModal('quickDialogModal');
+    renderAll();
+}
+
+function editActiveAnchor() {
+    const active = getActiveTask();
+    if (!active) return;
+    document.getElementById('qdTitle').textContent = '⚓ Dönüş Çapası';
+    document.getElementById('qdBody').innerHTML = `
+        <div class="muted">Masaya geri döndüğünde ilk yapacağın 4–5 kelimelik adım:</div>
+        <input class="input" id="qdAnchorInput" value="${escapeHtml(active.contextAnchor || '')}" placeholder="Örn: Syf 42 tablosundan devam…">
+        <div class="row-wrap" style="justify-content:flex-end;">
+            <button class="btn primary" onclick="saveActiveAnchor()">Kaydet</button>
+        </div>
+    `;
+    document.getElementById('quickDialogModal').classList.add('open');
+    setTimeout(() => document.getElementById('qdAnchorInput')?.focus(), 40);
+}
+
+function saveActiveAnchor() {
+    const active = getActiveTask();
+    if (!active) return;
+    active.contextAnchor = document.getElementById('qdAnchorInput')?.value.trim() || '';
+    persistState();
+    closeModal('quickDialogModal');
+    renderAll();
+}
+
+/* =====================================================================
+   BÖLÜM 9: KASA, GOOGLE DRIVE VE PWA DOSYA İNDİRİCİ
+   ===================================================================== */
+function savePillarConfig() {
+    appState.pillars.dus.subject = document.getElementById('cfgDusSubject').value.trim() || 'DUS';
+    appState.pillars.dus.summary = document.getElementById('cfgDusSummary').value.trim();
+    appState.pillars.dus.appUrl = document.getElementById('cfgDusUrl').value.trim();
+    appState.pillars.spor.summary = document.getElementById('cfgSporSummary').value.trim();
+    appState.pillars.spor.appUrl = document.getElementById('cfgSporUrl').value.trim();
+    persistState();
+    renderAll();
+}
+
+function saveIntegrationKeys() {
+    appState.integrations.driveClientId = document.getElementById('cfgDriveClientId').value.trim();
+    appState.integrations.geminiKey = document.getElementById('cfgGeminiKey').value.trim();
+    persistState();
+    showToast('🔑 Entegrasyon ayarları kaydedildi.');
+}
+
+function createManualVaultSnapshot() {
+    createVaultSnapshot('Manuel Yedek', appState);
+    renderRhythmView();
+    showToast('📸 Kasa yedeği oluşturuldu.');
+}
+
+function restoreVaultSnapshot(snapId) {
+    const snap = vaultSnapshots.find(s => s.id === snapId);
+    if (!snap) return;
+    createVaultSnapshot('Geri Yükleme Öncesi', appState);
+    appState = normalizeState(snap.data);
+    persistState();
+    renderAll();
+    showToast('↺ Seçili kasa yedeğine dönüldü.');
+}
+
+function triggerDownload(filename, content, mime = 'application/json') {
+    const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function exportFullVaultPackage() {
+    const pkg = {
+        packageType: 'odakalan-vault-v4',
+        exportedAt: new Date().toISOString(),
+        activeState: appState,
+        snapshots: vaultSnapshots
+    };
+    triggerDownload(`odakalan-kasa-${getTodayStr()}.json`, JSON.stringify(pkg, null, 2));
+    showToast('📦 Tam kasa paketi indirildi.');
+}
+
+function handleImportVault(event, mergeMode) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        try {
+            const parsed = JSON.parse(reader.result);
+            const incoming = normalizeState(parsed.activeState || parsed);
+            createVaultSnapshot(mergeMode ? 'Birleştirme Öncesi' : 'Yükleme Öncesi', appState);
+            if (mergeMode) {
+                const existingIds = new Set(appState.tasks.map(t => t.id));
+                incoming.tasks.forEach(t => { if (!existingIds.has(t.id)) appState.tasks.push(t); });
+                Object.entries(incoming.focusLogs || {}).forEach(([k, v]) => {
+                    appState.focusLogs[k] = Math.max(appState.focusLogs[k] || 0, v);
+                });
+                if (Array.isArray(parsed.snapshots)) {
+                    const snapIds = new Set(vaultSnapshots.map(s => s.id));
+                    parsed.snapshots.forEach(s => { if (!snapIds.has(s.id)) vaultSnapshots.push(s); });
+                    saveVaultSnapshots();
+                }
+            } else {
+                appState = incoming;
+            }
+            persistState();
+            renderAll();
+            showToast(mergeMode ? '🔀 Arşiv birleştirilerek yüklendi.' : '📥 Yedek başarıyla geri yüklendi.');
+        } catch { showToast('⚠️ Yedek dosyası okunamadı.'); }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+}
+
+/* Google Drive OAuth & Yedekleme */
+function authorizeGoogleDrive() {
+    const clientId = appState.integrations.driveClientId?.trim();
+    if (!clientId) { showToast('Önce Google OAuth Client ID girmelisin.'); return; }
+    const redirectUri = window.location.origin + window.location.pathname;
+    const scope = encodeURIComponent('https://www.googleapis.com/auth/drive.file');
+    const url = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(clientId)}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token&scope=${scope}`;
+    window.location.href = url;
+}
+
+async function fetchDriveJsonByName(filename) {
+    const q = encodeURIComponent(`name='${filename}' and trashed=false`);
+    const listRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, {
+        headers: { Authorization: `Bearer ${driveAccessToken}` }
+    });
+    const listData = await listRes.json();
+    const fileId = listData?.files?.[0]?.id;
+    if (!fileId) return null;
+    const fileRes = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
+        headers: { Authorization: `Bearer ${driveAccessToken}` }
+    });
+    return await fileRes.json();
+}
+
+async function backupToGoogleDrive() {
+    if (!driveAccessToken) { showToast('Önce "Drive Yetkilendir" butonuna bas.'); return; }
+    try {
+        const filename = 'odakalan-backup-v4.json';
+        const q = encodeURIComponent(`name='${filename}' and trashed=false`);
+        const listRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`, {
+            headers: { Authorization: `Bearer ${driveAccessToken}` }
+        });
+        const fileId = (await listRes.json())?.files?.[0]?.id;
+        const bodyStr = JSON.stringify({ activeState: appState, snapshots: vaultSnapshots.slice(0, 6) });
+        if (fileId) {
+            await fetch(`https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`, {
+                method: 'PATCH',
+                headers: { Authorization: `Bearer ${driveAccessToken}`, 'Content-Type': 'application/json' },
+                body: bodyStr
+            });
+        } else {
+            const form = new FormData();
+            form.append('metadata', new Blob([JSON.stringify({ name: filename, mimeType: 'application/json' })], { type: 'application/json' }));
+            form.append('file', new Blob([bodyStr], { type: 'application/json' }));
+            await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${driveAccessToken}` },
+                body: form
+            });
+        }
+        showToast('⬆️ Google Drive yedeği güncellendi.');
+    } catch { showToast('⚠️ Drive yedeği gönderilemedi.'); }
+}
+
+async function restoreFromGoogleDrive() {
+    if (!driveAccessToken) { showToast('Önce "Drive Yetkilendir" butonuna bas.'); return; }
+    try {
+        const data = await fetchDriveJsonByName('odakalan-backup-v4.json');
+        if (!data) { showToast('Drive üzerinde OdakAlan yedeği bulunamadı.'); return; }
+        createVaultSnapshot('Drive Yükleme Öncesi', appState);
+        appState = normalizeState(data.activeState || data);
+        persistState();
+        renderAll();
+        showToast('⬇️ Google Drive yedeği geri yüklendi.');
+    } catch { showToast('⚠️ Drive yedeği okunamadı.'); }
+}
+
+/* PWA Kurulum Dosyaları İndirici */
+function downloadPwaFile(kind) {
+    if (kind === 'manifest') {
+        const manifest = {
+            name: 'OdakAlan — DEHB Oda Ekranı & Ajanda',
+            short_name: 'OdakAlan',
+            start_url: './index.html',
+            display: 'standalone',
+            background_color: '#1e293b',
+            theme_color: '#1e293b',
+            icons: [
+                { src: './icon-192.png', sizes: '192x192', type: 'image/png' },
+                { src: './icon-512.png', sizes: '512x512', type: 'image/png' }
+            ]
+        };
+        triggerDownload('manifest.json', JSON.stringify(manifest, null, 2));
+    } else {
+        const sw = `self.addEventListener('install', e => self.skipWaiting());\nself.addEventListener('activate', e => e.waitUntil(self.clients.claim()));\nself.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));`;
+        triggerDownload('sw.js', sw, 'application/javascript');
+    }
+}
+
+function downloadPwaIcon(size) {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    const r = size * 0.22;
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.roundRect(0, 0, size, size, r);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(217,119,6,0.45)';
+    ctx.lineWidth = size * 0.065;
+    ctx.beginPath();
+    ctx.arc(size / 2, size / 2, size * 0.34, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(245,158,11,0.82)';
+    ctx.lineWidth = size * 0.07;
+    ctx.beginPath();
+    ctx.arc(size / 2, size / 2, size * 0.22, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath();
+    ctx.arc(size / 2, size / 2, size * 0.095, 0, Math.PI * 2);
+    ctx.fill();
+    canvas.toBlob(blob => triggerDownload(`icon-${size}.png`, blob, 'image/png'));
+}
+
+function showToast(msg) {
+    const wrap = document.getElementById('toastWrap');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), 3400);
+}
+
+/* =====================================================================
+   BÖLÜM 10: BAŞLATMA, KLAVYE KISAYOLLARI VE CANLI DİNLEYİCİLER
+   ===================================================================== */
+window.addEventListener('keydown', e => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+    if (e.key === '1') switchView('home');
+    else if (e.key === '2') switchView('agenda');
+    else if (e.key === '3') switchView('focus');
+    else if (e.key === '4') switchView('rhythm');
+    else if (e.key.toLowerCase() === 'n') openQuickThoughtModal();
+    else if (e.key.toLowerCase() === 'g') openWizardModal();
+    else if (e.key.toLowerCase() === 't') openAppearanceModal();
+    else if (e.key === 'Escape') {
+        ['appearanceModal', 'wizardModal', 'quickDialogModal'].forEach(closeModal);
+    }
+});
+
+window.addEventListener('storage', e => {
+    if (e.key === 'odakalan_bridge_dus' || e.key === 'odakalan_bridge_spor') {
+        syncAllBridges(true);
+    }
+});
+
+window.onload = async function () {
+    // OAuth hash token kontrolü
+    if (window.location.hash.includes('access_token=')) {
+        const params = new URLSearchParams(window.location.hash.slice(1));
+        driveAccessToken = params.get('access_token');
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        showToast('🔑 Google Drive bağlantısı aktif.');
+    }
+
+    await initAppStorage();
+    document.getElementById('qtDate').value = getTodayStr();
+    document.getElementById('trDate').value = addDaysStr(getTodayStr(), 30);
+
+    await syncAllBridges(false);
+    renderAll();
+    setInterval(updateClockAndHorizon, 15000);
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+};
+</script>
+</body>
+</html>
